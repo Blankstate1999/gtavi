@@ -152,6 +152,16 @@ input[type=checkbox]:checked::after{content:"";width:12px;height:7px;border:3px 
 .jump{display:flex;gap:8px;margin:6px 0 4px;padding-bottom:4px;overflow-x:auto;scrollbar-width:none}
 html{overflow-x:clip;scroll-padding-top:64px}
 .jump a{flex:none;border:1px solid var(--line);border-radius:22px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;min-height:44px;background:var(--card)}
+.drinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:8px 0 18px}
+.drink{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--mag);border-radius:14px;padding:12px 14px}
+.drink:nth-child(even){border-top-color:var(--cyan)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dh h4{font:400 20px/1.15 Anton,Impact,sans-serif;margin:0}
+.price{font:900 14px Lato,sans-serif;color:var(--mag);white-space:nowrap}
+.dw{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.dk{display:inline-block;font:900 10px/1 Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:10px;padding:4px 7px;margin-left:4px;vertical-align:1px}
+.dk.classic{background:var(--cyanbg);color:var(--cyan)}.dk.take{background:var(--mag);color:#fff}
+.drink ul{margin:4px 0 6px;padding-left:1.1em;font-size:14px}.drink li{margin:1px 0}
+.dm2{font-size:14px;margin:4px 0}.df{font-size:13px;font-style:italic;color:var(--mute);margin:6px 0 0}
 .tools{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
 .tools summary{padding:12px 0;cursor:pointer;font-weight:700;min-height:44px}
 .tools textarea{width:100%;min-height:80px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px}
@@ -167,7 +177,7 @@ html{overflow-x:clip;scroll-padding-top:64px}
 <div class="neon">welcome to</div>
 <h1>Leonida Field Guide</h1>
 <div class="stats">
-<div class="stat"><b id="sStory">0/101</b><span>story missions</span></div>
+<div class="stat"><b id="sStory">0/106</b><span>story missions</span></div>
 <div class="stat"><b id="sGoals">0/13</b><span>100% goals met</span></div>
 </div>
 </header>
@@ -334,6 +344,7 @@ html{overflow-x:clip;scroll-padding-top:64px}
 <div class="box rf"><h4>The real Florida</h4>The club is a nod to <b>Redneck Mud Park</b> near Punta Gorda, an 880-acre stretch of mud bowls and trails outside Fort Myers. It throws big spring and autumn weekends that draw crowds in the tens of thousands.</div>
 <div class="notes" data-note="mud"></div>
 </article>
+<div id="subcults"></div>
 <h3>Gangs</h3>
 <div id="gangs"></div>
 <h3>Art of Leonida</h3>
@@ -358,6 +369,10 @@ html{overflow-x:clip;scroll-padding-top:64px}
 <h3>Clubs</h3><div id="vClubs"></div>
 <h3>Bars</h3><div id="vBars"></div>
 <h3>Eateries</h3><div id="vEats"></div>
+<h3>Cocktail menu</h3>
+<p class="note">Every cocktail we've found on Leonida's bar menus, with in-game prices and how to make them at home. "Classic" means a real-world cocktail with a standard recipe; "Our take" means a drink only Leonida has, so the recipe is our best guess.</p>
+<div class="drinks" id="cocktails"></div>
+
 <article class="entry" id="addVenue">
 <p class="kicker">YOUR FINDS</p><h3 style="margin-top:2px">Add a place</h3>
 <form id="vForm" class="vform">
@@ -452,19 +467,21 @@ html{overflow-x:clip;scroll-padding-top:64px}
 </main>
 <script>
 {
-const CH=[25,18,26,25,7];const TOTAL=CH.reduce((a,b)=>a+b,0);
-const TITLES=["Just Like Paradise","Paradise Lost"];
+const CH=[25,18,31,25,7];const TOTAL=CH.reduce((a,b)=>a+b,0);
+const TITLES=["Just Like Paradise","Paradise Lost","Tits Ass Drugs Money"];
 const NAMES=[["Prologue","Gone Fishing","Gear Up","Just A Scratch","Lab Fees","Unwanted Attention","Pipework","Hey Arnold!","Island Dreams","Feng Shui","Coming Home","Buck Me","Clean Up After Donnie","Down to Earth","Deposit Cash Into BuckMe","Save for the Future","Clear Skies","Day Release","Building a Life","Swamped","Don Gone","Recalibration","Tourist Trap","Home Sweet Home","Discharge Time"],
-["What's in the Bag?","Ambulance Chaser","Take Care of Jason","Overnight Charges","Just Moved In","Girls' Trip","Moses","New Look","How Do I Look?","Painkiller Supplier","Daily Driver","Behind on Payments","Slam Dunk","Breakfast Run","Coffee Break","Prepare for Vice City","Afternoon Delight","Checking Out"]];
+["What's in the Bag?","Ambulance Chaser","Take Care of Jason","Overnight Charges","Just Moved In","Girls' Trip","Moses","New Look","How Do I Look?","Painkiller Supplier","Daily Driver","Behind on Payments","Slam Dunk","Breakfast Run","Coffee Break","Prepare for Vice City","Afternoon Delight","Checking Out"],
+["Welcome to Vice City", "Dealer's Choice", "Meet the Heders", "Dubious Provenance", "Mami Knows Best", "South Leonida Real Estate", "Tyrone", "Here, Kitty Kitty", "Send Money to Lorena", "Encrypted Hard Drive", "Car Service", "Send More Money to Lorena", "Top Billing", "Boobie Time", "First Impressions", "Caught Slipping", "Crosstown Traffic", "Credit Check", "Steal the Zorrusso for Randy", "Raul's Next Job", "Sinfrontera National Bank", "Security Expert", "Heist Planning", "Ride or Die", "Company Property", "The Missing Link", "Safe Word", "Cooties", "Bricked Up", "Hidden Charges", "The Cartel Heist"]];
 /* earlier layouts, so saved ticks follow their mission when missions are added */
 const C1A=["Prologue","Gone Fishing","Gear Up","Just A Scratch","Lab Fees","Unwanted Attention","Pipework","Hey Arnold!","Island Dreams","Feng Shui","Coming Home","Buck Me","Clean Up After Donnie","Down to Earth","Clear Skies","Day Release"];
 const LEGACY=[{22:[...C1A,"Swamped","Don Gone","Recalibration","Tourist Trap","Home Sweet Home","Discharge Time"],23:[...C1A,"Building a Life","Swamped","Don Gone","Recalibration","Tourist Trap","Home Sweet Home","Discharge Time"]},
 {11:["What's in the Bag?","Ambulance Chaser","Just Moved In","Girls' Trip","Moses","Daily Driver","Slam Dunk","Breakfast Run","Coffee Break","Afternoon Delight","Checking Out"]}];
-function migrate(i,a){const old=LEGACY[i]&&LEGACY[i][a.length];if(!old||a.length===CH[i])return a;
+function migrate(i,a){if(i===2&&a.length===26&&CH[2]!==26){const k=a.filter(Boolean).length;return NAMES[2].map((_,j)=>j<k)}
+ const old=LEGACY[i]&&LEGACY[i][a.length];if(!old||a.length===CH[i])return a;
  const map={};old.forEach((n,j)=>map[n]=!!a[j]);const v=NAMES[i].map(n=>n in map?map[n]:undefined);
  return v.map((x,j)=>{if(x!==undefined)return x;let p=j-1,q=j+1;while(p>=0&&v[p]===undefined)p--;while(q<v.length&&v[q]===undefined)q++;return p>=0&&q<v.length&&v[p]&&v[q]})}
 const known=(i,j)=>(NAMES[i]&&NAMES[i][j])||"";
-const OPT=[["Get Shirley's Rum","Steal the Scooter"],["Kingpin Bowling","Impounded Vehicle","Veteran Hunted (Jason only)"]];
+const OPT=[["Get Shirley's Rum","Steal the Scooter"],["Kingpin Bowling","Impounded Vehicle","Veteran Hunted (Jason only)"],["Race Against Yago (missable, time-sensitive)"]];
 const C100=[["cards","Collectible cards","480 cards in 18 sets, counted by set",18,15],["waink","WAiNK locations","",108,100],["under","Underwater discoveries","",33,33],["mags","Magazines, books and comics","",34,30],["medit","Meditation spots","",18,15],["flam","Cocaine flamingos","",125,100],["play","Unique playlists","",2,2],["style","Discovered styles","",79,70],["kent","Kenton sets","Treasure diving with Kenton",7,5]];
 const ARTC=[["art","AHOL street art found","Scan with the WAiNK app",112,0]],TENC=[["mural","1010 murals found","Scan with the WAiNK app",5,0]];
 const CX=[["swap","Book swaps","",7,0],["wyman","Wyman's cars","Ultimate Edition only",5,0],["doub","Doubloons","Up to 99 can be sold",99,0],["meteor","Meteorites","No fixed total",0,0]];
@@ -626,6 +643,13 @@ const stub=(key,name,line,badge,tall,extra)=>{const shot=`<div class="shot${tall
  return `<article class="entry sm${has?" pic":""}"><div class="stub"><h3>${esc(name)}</h3><span class="badge">${badge}</span></div>${line?`<p style="margin:4px 0">${line}</p>`:""}${extra||""}${has?shot:""}<details class="more"><summary>${has?"Add notes":"Add a photo and notes"}</summary>${has?"":shot}<div class="notes" data-note="${key}"></div></details></article>`};
 const MAIN=[["jason","Jason Duval","Protagonist"],["lucia","Lucia Caminos","Protagonist"],["cal","Cal Hampton",""],["boobie","Boobie Ike",""],["drequan","Dre'Quan Priest",""],["dimez","Real Dimez",""],["raul","Raul Bautista",""],["brian","Brian Heder",""]];
 $("peopleMain").innerHTML=MAIN.map(([k,n,r])=>stub("p-"+k,n,r?`<span class="pl">${r}</span>`:"","NOT WRITTEN UP YET",true)).join("");
+$("subcults").innerHTML=[
+ ["s-wellness","The wellness cult","Leonida's spiritual seekers. Placeholder for your own notes: who they are, where they meet, and what they're really selling."],
+ ["s-cryptid","Cryptid hunters","The swamp has its own Bigfoot, the Skunk Ape, and Kirk has made finding it his life's work. His Strangers and Freaks strand sends you out looking."],
+ ["s-racers","Street racers","Group chats, meet-ups and races for money on the city's streets. Find your way in through the right contacts."],
+ ["s-hunters","Hunters","From backwoods regulars to Killtelligence, a hunting company with a corporate CEO. Mount Kalaga is the place to start."],
+ ["s-backwoods","The backwoods folk","Rockstar's own pitch for Mount Kalaga promises hillbilly mystics and paranoid radicals. Add who you run into."]
+].map(([k,n,l])=>stub(k,n,esc(l),"NOT WRITTEN UP YET")).join("");
 $("artists").innerHTML=stub("a-ahol","AHOL","Miami's own Ahol Sniffs Glue, a fixture of the Wynwood scene whose sleepy, droopy-eyed motifs turn up all over the city. His pieces are the big collection.","IN THE GAME",false,`<div id="ahRow"></div>`)
  +stub("a-1010","1010","Hamburg-based muralist known for colourful, layered shapes that seem to open up holes in the wall. Five murals to find.","IN THE GAME",false,`<div id="tenRow"></div>`);
 $("gangs").innerHTML=stub("g-fcmc","Final Chapter MC",`<span class="pl">Outlaw biker club</span>. Leonida's biker gang, rooted in Ambrosia, where the sugar refinery is the main employer and the club, by Rockstar's account, supplies most of everything else. Colours: black.`,"NOT WRITTEN UP YET")
@@ -663,6 +687,11 @@ $("actStubs").innerHTML=[
  ["a-pool","Pool","Seventeen tables around the state, but only seven have someone to play against.",checklist("pool","Opponents beaten",[["The Rusty Anchor","Key Lento"],["Skeeter's","Hamlet"],["Zotico's","Baslero, Vice City"],["The Thirsty Wolf","Belville"],["Jacob's Tavern","Milport"],["Delights Cabaret","Port Gellhorn"],["Kowaachobee Cafe & Bar","Buckskin Swamp"]],"Beat any five different opponents for 100%.")]
 ].map(([k,n,l,x])=>stub(k,n,esc(l),"NOT WRITTEN UP YET",false,x)).join("");
 /* ---------- going out ---------- */
+const COCKTAILS=[{"n": "Rum Runner", "w": "Y Hotel pool bar, Vice City", "p": "$42", "k": "classic", "i": ["30ml light rum", "30ml dark rum", "15ml banana liqueur", "15ml blackberry liqueur", "15ml grenadine", "30ml pineapple juice", "30ml orange juice"], "m": "Shake hard with ice (or blend), pour over crushed ice and float a little extra dark rum on top.", "f": "Born in the real Florida Keys, at the Holiday Isle tiki bar in Islamorada, in the 1950s."}, {"n": "Tequila Sunrise", "w": "Y Hotel pool bar, Vice City", "p": "$36", "k": "classic", "i": ["50ml blanco tequila", "100ml fresh orange juice", "15ml grenadine"], "m": "Build tequila and orange over ice, then pour the grenadine down the side so it sinks into a sunrise.", "f": ""}, {"n": "Margarita", "w": "Y Hotel pool bar, Vice City", "p": "$36", "k": "classic", "i": ["50ml blanco tequila", "25ml Cointreau or triple sec", "25ml fresh lime juice", "Salt for the rim"], "m": "Shake with ice and strain into a salt-rimmed glass, straight up or on the rocks.", "f": ""}, {"n": "Hurricane", "w": "Y Hotel pool bar, Vice City", "p": "$30", "k": "classic", "i": ["50ml light rum", "50ml dark rum", "50ml passion fruit juice", "25ml orange juice", "15ml lime juice", "15ml sugar syrup", "1 tsp grenadine"], "m": "Shake with ice and strain into a tall glass over fresh ice. Garnish with an orange slice and a cherry.", "f": ""}, {"n": "Mojito", "w": "Y Hotel pool bar, Vice City", "p": "$30", "k": "classic", "i": ["50ml white rum", "25ml fresh lime juice", "20ml sugar syrup", "8 to 10 mint leaves", "Soda water to top"], "m": "Gently press the mint with the lime and syrup, add rum and crushed ice, stir, and top with soda.", "f": "Cuban to its core, and a Little Havana staple in real-life Miami."}, {"n": "Snowbird", "w": "Y Hotel pool bar, Vice City", "p": "$30", "k": "take", "i": ["30ml white rum", "30ml coconut rum", "60ml pineapple juice", "30ml coconut cream", "15ml lime juice"], "m": "Blend with a cup of ice until snowy and smooth. Serve with a pineapple wedge.", "f": "\"Snowbirds\" are the northerners who flee winter for Florida every year. This one's white, frozen and very relaxed."}, {"n": "Key Lento Iced Tea", "w": "The Rusty Anchor, Key Lento", "p": "$18", "k": "take", "i": ["15ml vodka", "15ml gin", "15ml white rum", "15ml blanco tequila", "15ml triple sec", "25ml lemon juice", "15ml sugar syrup", "Cola to top"], "m": "Shake everything but the cola with ice, strain into a tall glass over ice and top with a splash of cola.", "f": "The Keys' answer to a Long Island Iced Tea, and the most expensive thing on the Rusty Anchor's menu."}, {"n": "Piña Colada", "w": "The Rusty Anchor, Key Lento", "p": "$14", "k": "classic", "i": ["50ml white rum", "50ml coconut cream", "100ml pineapple juice"], "m": "Blend with a cup of crushed ice until smooth. Pineapple wedge and a cherry on top.", "f": ""}, {"n": "Mudslide", "w": "The Rusty Anchor, Key Lento", "p": "$13", "k": "classic", "i": ["30ml vodka", "30ml coffee liqueur", "30ml Irish cream liqueur", "30ml double cream"], "m": "Shake with ice (or blend for a frozen one) and pour into a glass drizzled with chocolate sauce.", "f": ""}, {"n": "Rum and eCola", "w": "The Rusty Anchor, Key Lento ($9); Peacock Bay outdoor bar ($7)", "p": "$7 to $9", "k": "classic", "i": ["50ml rum", "Cola to top", "A wedge of lime"], "m": "Build over ice and squeeze in the lime. With the lime, it's a Cuba Libre.", "f": ""}, {"n": "Vodka Tonic", "w": "Outdoor bar, Peacock Bay", "p": "$12", "k": "classic", "i": ["50ml vodka", "150ml tonic water", "A wedge of lime"], "m": "Build over plenty of ice and garnish with lime.", "f": ""}, {"n": "Gin and Tonic", "w": "Outdoor bar, Peacock Bay", "p": "$10", "k": "classic", "i": ["50ml gin", "150ml tonic water", "A wedge of lime or lemon"], "m": "Build over plenty of ice and garnish.", "f": ""}, {"n": "Bushwacker", "w": "Chicky's Bar, Goose Key (Brian's drink)", "p": "", "k": "classic", "i": ["30ml dark rum", "30ml coffee liqueur", "30ml dark crème de cacao", "60ml coconut cream", "60ml whole milk", "Grated nutmeg"], "m": "Blend with a cup of ice until thick, pour and dust with nutmeg.", "f": "A Gulf Coast favourite, made famous at the Sandshaker bar on Pensacola Beach in the Florida Panhandle."}, {"n": "Sham's Sling", "w": "Cocktail of the week, half price", "p": "", "k": "take", "i": ["30ml gin", "15ml cherry liqueur", "7.5ml Bénédictine", "7.5ml Cointreau", "120ml pineapple juice", "15ml lime juice", "10ml grenadine", "A dash of Angostura bitters"], "m": "Shake with ice and strain into a tall glass over ice. Garnish with pineapple and a cherry.", "f": "A play on the Singapore Sling, so that's the recipe we've based it on."}, {"n": "Mai Tai", "w": "Cocktail of the week, half price", "p": "", "k": "classic", "i": ["50ml aged rum", "15ml orange curaçao", "15ml orgeat (almond syrup)", "25ml fresh lime juice", "7.5ml sugar syrup", "A sprig of mint"], "m": "Shake with crushed ice, pour everything into a rocks glass and garnish with the mint and a spent lime shell.", "f": ""}];
+$("cocktails").innerHTML=COCKTAILS.map(d=>`<article class="drink"><div class="dh"><h4>${esc(d.n)}</h4>${d.p?`<span class="price">${esc(d.p)}</span>`:""}</div>
+<p class="dw">${esc(d.w)} <span class="dk ${d.k}">${d.k==="classic"?"Classic":"Our take"}</span></p>
+<ul>${d.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="dm2">${esc(d.m)}</p>${d.f?`<p class="df">${esc(d.f)}</p>`:""}</article>`).join("");
+
 const VEN={club:[["nine1nine","NINE1NINE","Nightclub in Downtown Vice City."],["vault","The Vault","A more traditional nightclub, just north of Downtown Vice City."],["jack","Jack of Hearts","Strip club and nightclub hybrid in Crosstown, Vice City."],["delights","Delights Cabaret","Port Gellhorn's strip club, a short walk from the Starlet Motel."]],
 bar:[["rusty","The Rusty Anchor","Key Lento's dive bar: bait, beer and boat gossip."],["effluvia","Effluvia","Rooftop bar and lounge on Vice Beach."],["hoodwinks","Hoodwinks Liquor Bar","Neighbourhood bar in Crosstown, Vice City."],["thirsty","The Thirsty Wolf","Bar in Vice-Dale County."],["chickys","Chicky's Tiki Bar","Tiki bar down in the Keys."],["mutineer","The Cheeky Mutineer","Keys bar for the sunburnt and the thirsty."],["manatee","Manatee's Rest","Waterside bar in the Keys."],["hoghouse","The Hog House Bar","Kelly County bar. Expect bikes outside."]],
 eat:[["hanks","Hank's Waffles","Waffle-house diner on the Gulf coast, around Port Gellhorn."],["burgershot","Burger Shot","The series classic is back, but there's only one, in Ocean Beach."],["pollo","Pollo Diablo","Leonida's biggest fast-food chain, with five branches."],["tacobomb","Taco Bomb","Roadside taco chain out in the sticks."],["valentins","Valentin's Cuban Cuisine","Cuban kitchen in Vice City."],["reggies","Reggie's Family Soul Food","Soul food spot in Vice City."],["blend","Blend Coffee House","Vice City coffee stop."]]};
