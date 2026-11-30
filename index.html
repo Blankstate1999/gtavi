@@ -45,6 +45,9 @@ h3{font:400 20px/1.15 Anton,Impact,sans-serif;margin:16px 0 4px}
 .entry>.kicker{margin-top:16px}
 .shot{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/8;background:linear-gradient(100deg,#e4157f,#16c1d6);margin:10px 0 4px;display:grid;place-items:center}
 .shot.tall{aspect-ratio:4/5}
+.shot.logo{aspect-ratio:1;width:50%}
+.shot.logo .sun{width:34%}
+.shot.logo.has label,.shot.logo .rm{padding:4px 9px;min-height:30px;font-size:12px}.shot.logo.has label{right:6px;bottom:6px}.shot.logo .rm{left:6px;bottom:6px}
 .shot.map{aspect-ratio:2805/3840}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot .sun{position:absolute;right:12%;top:16%;width:22%;aspect-ratio:1;border-radius:50%;background:rgba(255,245,234,.28)}
@@ -638,7 +641,7 @@ function renderCounters(){for(const t in AUTO)if(groupSum(t))syncTotal(t);for(co
 function refreshRow(k){const def=ALL.find(r=>r[0]===k),el=document.querySelector(`[data-row="${k}"]`);if(!def||!el)return;const t=document.createElement("div");t.innerHTML=rowHTML(def);el.replaceWith(t.firstElementChild);
  for(const t in AUTO)if(AUTO[t].some(g=>g[0]===k)){syncTotal(t);refreshRow(t)}}
 
-const DEF={map:["images/map.jpg","50% 45%","Map of Leonida"],mud:["images/mud.jpg","50% 30%","Mud-covered regulars at the Thrillbilly Mud Club"],"g-fcmc":["images/g-fcmc.jpg","50% 60%","Final Chapter MC riding through town"],"g-m7":["images/g-m7.jpg","50% 30%","M7 members"],keys:["images/keys.jpg","50% 50%","Leonida Keys postcard"],linda:["images/linda.jpg","40% 0","Linda outside the Starlet Motel"],golf:["images/golf.jpg","50% 35%","King Gator Adventure Golf"],flash:["images/flash.jpg","50% 50%","Flash FM logo"]};
+const DEF={map:["images/map.jpg","50% 45%","Map of Leonida"],mud:["images/mud.jpg","50% 30%","Mud-covered regulars at the Thrillbilly Mud Club"],"g-fcmc":["images/g-fcmc.jpg","50% 60%","Final Chapter MC riding through town"],"g-m7":["images/g-m7.jpg","50% 30%","M7 members"],keys:["images/keys.jpg","50% 50%","Leonida Keys postcard"],linda:["images/linda.jpg","40% 0","Linda outside the Starlet Motel"],golf:["images/golf.jpg","50% 35%","King Gator Adventure Golf"],flash:["images/flash-sq.jpg","50% 50%","Flash FM logo"]};
 ["Vice City","Grassrivers","Port Gellhorn","Ambrosia","Mount Kalaga National Park"].forEach((n,i)=>DEF["place"+i]=[`images/place${i}.jpg`,"50% 50%",`${n} postcard`]);
 [["jason","Jason Duval"],["lucia","Lucia Caminos"],["cal","Cal Hampton"],["boobie","Boobie Ike"],["drequan","Dre'Quan Priest"],["dimez","Real Dimez"],["raul","Raul Bautista"],["brian","Brian Heder"]].forEach(([k,n])=>DEF["p-"+k]=[`images/p-${k}.jpg`,"50% 0",`${n} artwork`]);
 /* ---------- placeholders ---------- */
@@ -708,7 +711,7 @@ function renderNotes(){document.querySelectorAll("[data-note]").forEach(el=>{con
  el.innerHTML=`<div class="neon">Field notes</div><textarea data-nk="${k}" aria-label="Your notes" placeholder="What you spotted, where, and what happened">${esc(S.notes[k]||"")}</textarea>`})}
 function renderShot(el){const k=el.dataset.img,own=IMG[k],d=DEF[k],src=own||(d&&d[0]);el.classList.toggle("has",!!src);
  const pos=!own&&d?` style="object-position:${d[1]}"`:"",alt=own?"Your screenshot":(d?d[2]:"");
- el.innerHTML=(src?`<img src="${src}" alt="${esc(alt)}" loading="lazy"${pos}>`:`<span class="sun"></span><span class="stripes"></span>`)+`<label>${src?"Replace":el.closest(".gal")?"＋ Add photo":"＋ Add your screenshot"}<input type="file" accept="image/*" data-up="${k}"></label>`+(own?`<button class="rm" type="button" data-rm="${k}">${d?"Restore original":"Remove"}</button>`:"")}
+ el.innerHTML=(src?`<img src="${src}" alt="${esc(alt)}" loading="lazy"${pos}>`:`<span class="sun"></span><span class="stripes"></span>`)+`<label>${src?"Replace":el.closest(".gal")?"＋ Add photo":el.classList.contains("logo")?"＋ Add logo":"＋ Add your screenshot"}<input type="file" accept="image/*" data-up="${k}"></label>`+(own?`<button class="rm" type="button" data-rm="${k}">${d?"Restore original":"Remove"}</button>`:"")}
 function renderShots(){document.querySelectorAll("[data-img]").forEach(renderShot)}
 async function shrink(file){const url=URL.createObjectURL(file);const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
  let w=Math.min(1200,img.naturalWidth),q=.78,out="";
@@ -722,7 +725,7 @@ function renderStations(){
  $("stJump").innerHTML=STATIONS.map(x=>`<a href="#radio" data-jump="st-${x.k}">${esc(x.name)}</a>`).join("");
  $("stations").innerHTML=STATIONS.map(x=>{const opts=x.tracks.map(([a,t])=>{const v=`${a} – ${t}`;return `<option value="${esc(v)}">${esc(v)}</option>`}).join("");return `<article class="entry" id="st-${x.k}">
 <p class="kicker">STATION</p><h2>${esc(x.name)}</h2><div class="tag neon">${esc(x.tag)}</div>
-<div class="split"><div><div class="shot" data-img="${x.img||"r-"+x.k}"></div>${x.cap?`<p class="cap">${esc(x.cap)}</p>`:""}</div>
+<div class="split"><div><div class="shot logo" data-img="${x.img||"r-"+x.k}"></div>${x.cap?`<p class="cap">${esc(x.cap)}</p>`:""}</div>
 <div class="facts cy"><h4>On air</h4><dl>${x.facts.map(([d,v])=>`<dt>${d}</dt><dd>${v}</dd>`).join("")}<dt>TRACKS</dt><dd>${x.tracks.length}</dd></dl></div></div>
 ${x.desc}
 <div class="box rf"><h4>My ${esc(x.name)} top five</h4><div class="top5">${[0,1,2,3,4].map(i=>`<label>${i+1}<select data-t5="${x.k}" data-i="${i}" aria-label="${esc(x.name)} top five, number ${i+1}"><option value="">Choose a track</option>${opts}</select></label>`).join("")}</div></div>
