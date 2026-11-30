@@ -58,7 +58,9 @@ h3{font:400 20px/1.15 Anton,Impact,sans-serif;margin:16px 0 4px}
 .shot .rm{position:absolute;left:8px;bottom:8px;z-index:1;background:rgba(28,18,54,.72);color:#fff;border:0;border-radius:18px;padding:6px 12px;font:700 13px Lato,sans-serif;cursor:pointer;min-height:36px}
 .cap{font-size:13px;color:var(--mute);margin:0 0 6px}
 .split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}
-@media(max-width:600px){.split{grid-template-columns:1fr}}
+.split.st{grid-template-columns:165px minmax(0,1fr)}
+.split.st .shot.logo{width:100%}
+@media(max-width:600px){.split,.split.st{grid-template-columns:1fr}.split.st .shot.logo{width:50%}}
 .facts{border-top:6px solid var(--mag);border-radius:12px;background:var(--bg);padding:10px 14px;margin:10px 0}
 .facts.cy{border-color:var(--cyan)}
 .facts h4{font:400 18px/1.1 Anton,Impact,sans-serif;margin:2px 0 6px}
@@ -725,7 +727,7 @@ function renderStations(){
  $("stJump").innerHTML=STATIONS.map(x=>`<a href="#radio" data-jump="st-${x.k}">${esc(x.name)}</a>`).join("");
  $("stations").innerHTML=STATIONS.map(x=>{const opts=x.tracks.map(([a,t])=>{const v=`${a} – ${t}`;return `<option value="${esc(v)}">${esc(v)}</option>`}).join("");return `<article class="entry" id="st-${x.k}">
 <p class="kicker">STATION</p><h2>${esc(x.name)}</h2><div class="tag neon">${esc(x.tag)}</div>
-<div class="split"><div><div class="shot logo" data-img="${x.img||"r-"+x.k}"></div>${x.cap?`<p class="cap">${esc(x.cap)}</p>`:""}</div>
+<div class="split st"><div><div class="shot logo" data-img="${x.img||"r-"+x.k}"></div>${x.cap?`<p class="cap">${esc(x.cap)}</p>`:""}</div>
 <div class="facts cy"><h4>On air</h4><dl>${x.facts.map(([d,v])=>`<dt>${d}</dt><dd>${v}</dd>`).join("")}<dt>TRACKS</dt><dd>${x.tracks.length}</dd></dl></div></div>
 ${x.desc}
 <div class="box rf"><h4>My ${esc(x.name)} top five</h4><div class="top5">${[0,1,2,3,4].map(i=>`<label>${i+1}<select data-t5="${x.k}" data-i="${i}" aria-label="${esc(x.name)} top five, number ${i+1}"><option value="">Choose a track</option>${opts}</select></label>`).join("")}</div></div>
