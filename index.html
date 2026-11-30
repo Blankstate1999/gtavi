@@ -49,6 +49,14 @@ h3{font:400 20px/1.15 Anton,Impact,sans-serif;margin:16px 0 4px}
 .shot.logo .sun{width:34%}
 .shot.logo.has label,.shot.logo .rm{padding:4px 9px;min-height:30px;font-size:12px}.shot.logo.has label{right:6px;bottom:6px}.shot.logo .rm{left:6px;bottom:6px}
 .shot.map{aspect-ratio:2805/3840}
+.shot.map.has img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:#0e091c;overflow:auto;display:none;overscroll-behavior:contain}
+.lb.on{display:block}
+.lb img{display:block;margin:0 auto;width:min(100%,900px);height:auto;cursor:zoom-in}
+.lb.zoom img{width:auto;max-width:none;cursor:zoom-out}
+.lb button{position:fixed;top:12px;right:12px;z-index:1;width:44px;height:44px;border-radius:50%;border:0;background:rgba(28,18,54,.85);color:#fff;font:700 22px/1 Lato,sans-serif;cursor:pointer}
+.lb p{position:fixed;left:0;right:0;bottom:10px;margin:0;text-align:center;color:rgba(255,255,255,.75);font:13px Lato,sans-serif;pointer-events:none}
+
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot .sun{position:absolute;right:12%;top:16%;width:22%;aspect-ratio:1;border-radius:50%;background:rgba(255,245,234,.28)}
 .shot .stripes{position:absolute;inset:auto 0 0 0;height:22%;background:repeating-linear-gradient(0deg,rgba(28,18,54,.25) 0 3px,transparent 3px 11px)}
@@ -802,6 +810,16 @@ renderAll();renderShots();show();
  else{const any=Object.values(S.m).some(a=>a.some(Boolean))||Object.keys(S.c).length;if(any)push();else $("sync").textContent="Progress will save to your account"}
 }catch(e){}})();
 }
+
+(function(){const lb=document.createElement("div");lb.className="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Map, full size");
+lb.innerHTML='<button type="button" aria-label="Close">✕</button><img alt="Map of Leonida, full size"><p>Tap the map to zoom · ✕ or Esc to close</p>';document.body.appendChild(lb);
+const im=lb.querySelector("img"),close=()=>{lb.classList.remove("on","zoom");document.documentElement.style.overflow=""};
+lb.querySelector("button").onclick=close;
+lb.addEventListener("click",e=>{if(e.target===lb)close()});
+im.addEventListener("click",e=>{const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;lb.classList.toggle("zoom");const r2=im.getBoundingClientRect();lb.scrollLeft=fx*r2.width-lb.clientWidth/2;lb.scrollTop=fy*r2.height-lb.clientHeight/2+(lb.scrollTop+r2.top)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))close()});
+document.addEventListener("click",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest(".shot.map")){im.src=t.currentSrc||t.src;lb.classList.add("on");lb.scrollTop=0;document.documentElement.style.overflow="hidden";lb.querySelector("button").focus()}});
+})();
 </script>
 </body>
 </html>
