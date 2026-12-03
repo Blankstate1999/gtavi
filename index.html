@@ -181,6 +181,22 @@ html{overflow-x:clip;scroll-padding-top:64px}
 .tools summary{padding:12px 0;cursor:pointer;font-weight:700;min-height:44px}
 .tools textarea{width:100%;min-height:80px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.qzbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}.qzbar .note{margin:0}
+.qz{font-size:13px;margin:6px 0 0;line-height:1.7}.qz a{color:var(--cyan,#16C1D6);font-weight:700;margin-right:10px;white-space:nowrap}
+.pnr{margin:10px 0 4px;padding:12px 14px;border-radius:12px;border:1px solid #E4157F;background:rgba(228,21,127,.06)}
+.pnr h4{margin:0 0 4px;font-family:Anton,sans-serif;font-weight:400;letter-spacing:.02em;font-size:18px}
+.pnr p{margin:0 0 8px;font-size:14px}
+.sfq{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:var(--card)}
+.sfq>summary{display:flex;gap:8px;align-items:center;padding:10px 14px;cursor:pointer;min-height:44px;list-style:none}
+.sfq>summary::-webkit-details-marker{display:none}
+.sfq>summary b{flex:1}.sfq>summary small{color:var(--mute)}
+.sfq .cl{padding:0 14px 8px}.sfq.done>summary b{color:#E4157F}
+.sfc{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.star{color:#E4157F}
+.lrow{display:block;text-decoration:none;color:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:var(--card)}
+.lrow .lt{display:flex;justify-content:space-between;gap:10px;font-weight:700}.lrow .lt span{color:#E4157F;white-space:nowrap}
+.lrow small{color:var(--mute)}
+a.stat{text-decoration:none;color:inherit}
 .sync{font-size:13px;color:var(--mute);text-align:center;margin-top:14px}
 .src{font-size:13px;color:var(--mute);margin-top:12px}
 @media(prefers-reduced-motion:reduce){.bar i,.chev{transition:none}}
@@ -193,7 +209,7 @@ html{overflow-x:clip;scroll-padding-top:64px}
 <h1>Leonida Field Guide</h1>
 <div class="stats">
 <div class="stat"><b id="sStory">0/106</b><span>story missions</span></div>
-<div class="stat"><b id="sGoals">0/13</b><span>100% goals met</span></div>
+<a class="stat" href="#left"><b id="sGoals">0/13</b><span>100% goals met</span></a>
 </div>
 </header>
 <nav aria-label="Sections" id="nav"></nav>
@@ -401,6 +417,27 @@ html{overflow-x:clip;scroll-padding-top:64px}
 </article>
 </section>
 
+<section id="t-shopping" hidden>
+<p class="kicker">CULTURE • RETAIL THERAPY</p>
+<h2>Shopping</h2><div class="tag neon">shop till you drop</div>
+<p class="lede">Leonida runs on retail. Strip malls, beach shacks, gun counters and late-night gas marts: a few hundred shops where Jason and Lucia can change their look, tune the car or stock up on snacks.</p>
+<p class="note">Shops appear on the map as you clear the fog, and the map keeps a count of how many of each type you've found. Use the counters below to track your own tally. The totals come from early guides, so treat them as close rather than exact.</p>
+<h3>Shops found</h3><div id="shopRows"></div>
+<div class="box dm"><h4>Ultimate Edition only</h4>Five shops only open their doors if you own the Ultimate Edition. They are <span class="pl">Stock 305</span> for streetwear, the <span class="pl">Electric Fang Tattoo</span> pop-up in Stockyard, <span class="pl">Sara's Unisex Salon</span>, and two mod shops, <span class="pl">Rideout Customs</span> and <span class="pl">One-Eyed Willie's</span>. Everything else is in the standard game, so you won't go short of haircuts.</div>
+<h3>Worth a visit</h3><div id="vShops"></div>
+
+<article class="entry" id="addShop">
+<p class="kicker">YOUR FINDS</p><h3 style="margin-top:2px">Add a shop</h3>
+<form id="sForm" class="vform">
+<label>Name<input id="sName" maxlength="60" required placeholder="e.g. Barnacle Beauties"></label>
+<label>Where<input id="sArea" maxlength="60" placeholder="e.g. Key Lento"></label>
+<label class="wide">One-line description<input id="sDesc" maxlength="140" placeholder="What do they sell? (optional)"></label>
+<button class="btn" type="submit">Add to the guide</button>
+</form>
+</article>
+<div class="notes" data-note="shopping"></div>
+</section>
+
 <section id="t-wildlife" hidden>
 <p class="kicker">WILDLIFE • FIELD RECORD</p>
 <h2>Wildlife</h2>
@@ -420,6 +457,10 @@ html{overflow-x:clip;scroll-padding-top:64px}
 <h2>Missions</h2>
 <p class="note">Names are shown only for chapters you've finished. Later missions stay numbered so nothing gets spoiled, and you can add a name to each one as you tick it off.</p>
 <div id="chapters"></div>
+<h3>Strangers &amp; Freaks</h3>
+<p class="note">Side missions from the odd characters you meet around Leonida, grouped by who gives them. ★ marks the eight strands that count for the Strangers &amp; Freaks trophy. Guides are still filling these in, so the list may grow.</p>
+<div class="box dm" id="sfTrophy"></div>
+<div id="sfList"></div>
 </section>
 
 <section id="t-activities" hidden>
@@ -449,6 +490,7 @@ html{overflow-x:clip;scroll-padding-top:64px}
 <h2>Radio</h2><div class="tag neon">stay tuned</div>
 <p class="note">Your stations, with the full playlists and a top five for each. Tap a station name to jump to it.</p>
 <div class="scroll jump" id="stJump"></div>
+<div class="qzbar"><button class="btn" id="copyTop" type="button">Copy all my top fives</button><span class="note">Paste the list into a playlist converter to build a Qobuz playlist.</span></div>
 <div id="stations"></div>
 </section>
 
@@ -468,9 +510,26 @@ html{overflow-x:clip;scroll-padding-top:64px}
 <div id="colExtra"></div>
 </section>
 
+<section id="t-left" hidden>
+<p class="kicker">PROGRESS • 100%</p>
+<h2>What's left</h2><div class="tag neon">nearly there</div>
+<p class="note">Everything still to do for 100% completion, pulled from the other tabs. Tap an item to go to it.</p>
+<div id="leftList"></div>
+<h3>Trophy extras</h3>
+<p class="note">Not needed for 100%, but tracked here too.</p>
+<div id="leftExtra"></div>
+<details class="more" id="leftDoneW"><summary>Done</summary><div id="leftDone"></div></details>
+</section>
+
 <details class="tools">
-<summary>Backup and reset</summary>
-<p class="note">Copy your progress code to keep it safe, or paste one in to restore it. Photos aren't included in the code.</p>
+<summary>Backup, restore and reset</summary>
+<p class="note">Download a backup file now and then to keep your progress safe. It includes your photos and notes, and you can load it into any copy of the guide, on any device.</p>
+<div class="btns">
+<button class="btn" id="dlBak" type="button">Download backup file</button>
+<label class="btn" for="ldBak">Load backup file</label><input type="file" id="ldBak" accept=".json,application/json" hidden>
+</div>
+<p class="note" id="bakMsg" role="status"></p>
+<p class="note">Or copy the progress code below. It's quicker, but it leaves out your photos.</p>
 <textarea id="code" aria-label="Progress code"></textarea>
 <div class="btns">
 <button class="btn" id="copy" type="button">Copy code</button>
@@ -484,10 +543,11 @@ html{overflow-x:clip;scroll-padding-top:64px}
 <script>
 {
 const CH=[25,18,31,25,7];const TOTAL=CH.reduce((a,b)=>a+b,0);
-const TITLES=["Just Like Paradise","Paradise Lost","Tits Ass Drugs Money"];
+const TITLES=["Just Like Paradise","Paradise Lost","Tits Ass Drugs Money","Vice City, Baby"];
 const NAMES=[["Prologue","Gone Fishing","Gear Up","Just A Scratch","Lab Fees","Unwanted Attention","Pipework","Hey Arnold!","Island Dreams","Feng Shui","Coming Home","Buck Me","Clean Up After Donnie","Down to Earth","Deposit Cash Into BuckMe","Save for the Future","Clear Skies","Day Release","Building a Life","Swamped","Don Gone","Recalibration","Tourist Trap","Home Sweet Home","Discharge Time"],
 ["What's in the Bag?","Ambulance Chaser","Take Care of Jason","Overnight Charges","Just Moved In","Girls' Trip","Moses","New Look","How Do I Look?","Painkiller Supplier","Daily Driver","Behind on Payments","Slam Dunk","Breakfast Run","Coffee Break","Prepare for Vice City","Afternoon Delight","Checking Out"],
-["Welcome to Vice City", "Dealer's Choice", "Meet the Heders", "Dubious Provenance", "Mami Knows Best", "South Leonida Real Estate", "Tyrone", "Here, Kitty Kitty", "Send Money to Lorena", "Encrypted Hard Drive", "Car Service", "Send More Money to Lorena", "Top Billing", "Boobie Time", "First Impressions", "Caught Slipping", "Crosstown Traffic", "Credit Check", "Steal the Zorrusso for Randy", "Raul's Next Job", "Sinfrontera National Bank", "Security Expert", "Heist Planning", "Ride or Die", "Company Property", "The Missing Link", "Safe Word", "Cooties", "Bricked Up", "Hidden Charges", "The Cartel Heist"]];
+["Welcome to Vice City", "Dealer's Choice", "Meet the Heders", "Dubious Provenance", "Mami Knows Best", "South Leonida Real Estate", "Tyrone", "Here, Kitty Kitty", "Send Money to Lorena", "Encrypted Hard Drive", "Car Service", "Send More Money to Lorena", "Top Billing", "Boobie Time", "First Impressions", "Caught Slipping", "Crosstown Traffic", "Credit Check", "Steal the Zorrusso for Randy", "Raul's Next Job", "Sinfrontera National Bank", "Security Expert", "Heist Planning", "Ride or Die", "Company Property", "The Missing Link", "Safe Word", "Cooties", "Bricked Up", "Hidden Charges", "The Cartel Heist"],
+["Ocean Beach", "Another Life", "Company Cars", "Lawyer Up", "Party Hard", "Heavy Lifting", "Photo/Shoot", "Making Gainz", "Watch It", "Cash Injections", "Amateur Hour", "Dirty Work", "Too Much Baggage", "Adventures in Babysitting", "Fresh Evidence", "Power Play", "Child's Play", "Headliners", "Close Surveillance", "Delivery Method", "Team Building", "Fully Catered", "VCIA Takedown", "Sunset (point of no return)", "Starting From Zero"]];
 /* earlier layouts, so saved ticks follow their mission when missions are added */
 const C1A=["Prologue","Gone Fishing","Gear Up","Just A Scratch","Lab Fees","Unwanted Attention","Pipework","Hey Arnold!","Island Dreams","Feng Shui","Coming Home","Buck Me","Clean Up After Donnie","Down to Earth","Clear Skies","Day Release"];
 const LEGACY=[{22:[...C1A,"Swamped","Don Gone","Recalibration","Tourist Trap","Home Sweet Home","Discharge Time"],23:[...C1A,"Building a Life","Swamped","Don Gone","Recalibration","Tourist Trap","Home Sweet Home","Discharge Time"]},
@@ -497,8 +557,8 @@ function migrate(i,a){if(i===2&&a.length===26&&CH[2]!==26){const k=a.filter(Bool
  const map={};old.forEach((n,j)=>map[n]=!!a[j]);const v=NAMES[i].map(n=>n in map?map[n]:undefined);
  return v.map((x,j)=>{if(x!==undefined)return x;let p=j-1,q=j+1;while(p>=0&&v[p]===undefined)p--;while(q<v.length&&v[q]===undefined)q++;return p>=0&&q<v.length&&v[p]&&v[q]})}
 const known=(i,j)=>(NAMES[i]&&NAMES[i][j])||"";
-const OPT=[["Get Shirley's Rum","Steal the Scooter"],["Kingpin Bowling","Impounded Vehicle","Veteran Hunted (Jason only)"],["Race Against Yago (missable, time-sensitive)"]];
-const C100=[["cards","Collectible cards","480 cards in 18 sets, counted by set",18,15],["waink","WAiNK locations","",108,100],["under","Underwater discoveries","",33,33],["mags","Magazines, books and comics","",34,30],["medit","Meditation spots","",18,15],["flam","Cocaine flamingos","",125,100],["play","Unique playlists","",2,2],["style","Discovered styles","",79,70],["kent","Kenton sets","Treasure diving with Kenton",7,5]];
+const OPT=[["Get Shirley's Rum","Steal the Scooter"],["Kingpin Bowling","Impounded Vehicle","Veteran Hunted (Jason only)"],["Race Against Yago (missable, time-sensitive)"],["This Is a Free Call From… (missable)"]];
+const C100=[["cards","Collectible cards","480 cards in 18 sets, counted by set",18,15],["waink","WAiNK locations","",108,100],["under","Underwater discoveries","",33,33],["mags","Magazines, books and comics","",34,30],["medit","Meditation spots","Ticks in Activities › Meditation update this",18,15],["flam","Cocaine flamingos","",125,100],["play","Unique playlists","",2,2],["style","Discovered styles","",79,70],["kent","Kenton sets","Treasure diving with Kenton",7,5]];
 const ARTC=[["art","AHOL street art found","Scan with the WAiNK app",112,0]],TENC=[["mural","1010 murals found","Scan with the WAiNK app",5,0]];
 const CX=[["swap","Book swaps","",7,0],["wyman","Wyman's cars","Ultimate Edition only",5,0],["doub","Doubloons","Up to 99 can be sold",99,0],["meteor","Meteorites","No fixed total",0,0]];
 const WT=[["animals","Animals studied","Adds up automatically from the groups below",255,100]];
@@ -596,8 +656,8 @@ Xpansions|Move Your Body
 X-Press 2 ft. David Byrne|Lazy
 Zara Larsson & PinkPantheress|Midnight Sun
 Zara Larsson|Fast Emotion`.split("\n").map(l=>l.split("|"));
-const TABS=[["places","Places"],["people","People"],["culture","Culture"],["goingout","Going out"],["wildlife","Wildlife"],["missions","Missions"],["activities","Activities"],["radio","Radio"],["collectibles","Collectibles"]];
-const ALIAS={story:"missions",database:"collectibles"};
+const TABS=[["places","Places"],["people","People"],["culture","Culture"],["goingout","Going out"],["shopping","Shopping"],["wildlife","Wildlife"],["missions","Missions"],["activities","Activities"],["radio","Radio"],["collectibles","Collectibles"],["left","What's left"]];
+const ALIAS={story:"missions",database:"collectibles",shops:"shopping","100":"left"};
 const KEY="leonida-tracker-v1",IKEY="leonida-img-";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -605,7 +665,7 @@ const str=(v,n)=>String(v==null?"":v).slice(0,n);
 const clean=o=>{const r={m:{},n:{},c:{},o:{},notes:{},tr:{},top:["","","","",""],golf:{s:Array(18).fill(""),best:0},f:{},v:[],t5:{}};if(!o||typeof o!=="object")o={};
  const t5=o.t5&&typeof o.t5==="object"?o.t5:(Array.isArray(o.top)?{flash:o.top}:{});
  for(const k of ["flash","cocoteo","emotion","vcfm","stockyard","vcrr"])if(Array.isArray(t5[k]))r.t5[k]=[0,1,2,3,4].map(i=>str(t5[k][i],160));
- if(Array.isArray(o.v))r.v=o.v.filter(x=>x&&typeof x==="object"&&/^[a-z0-9]{4,12}$/.test(x.id)&&x.n).slice(0,200).map(x=>({id:x.id,n:str(x.n,60),t:["club","bar","eat"].includes(x.t)?x.t:"bar",a:str(x.a,60),d:str(x.d,140)}));
+ if(Array.isArray(o.v))r.v=o.v.filter(x=>x&&typeof x==="object"&&/^[a-z0-9]{4,12}$/.test(x.id)&&x.n).slice(0,200).map(x=>({id:x.id,n:str(x.n,60),t:["club","bar","eat","shop"].includes(x.t)?x.t:"bar",a:str(x.a,60),d:str(x.d,140)}));
  if(o.f&&typeof o.f==="object")for(const k in o.f)if(/^[a-z0-9-]{1,30}$/.test(k)&&o.f[k])r.f[k]=1;
  for(let i=0;i<CH.length;i++){let a=o.m&&o.m["c"+i];
   if(Array.isArray(a))a=migrate(i,a);r.m["c"+i]=Array.from({length:CH[i]},(_,j)=>!!(Array.isArray(a)&&a[j]))}
@@ -635,14 +695,16 @@ function renderChapters(){const open=[...document.querySelectorAll("details.ch")
   const ms=a.map((on,j)=>{const id=`c${i}-${j+1}`,kn=known(i,j);return `<div class="m${on?" on":""}"><input type="checkbox" id="${id}" data-c="${i}" data-j="${j}"${on?" checked":""}><label for="${id}"><span class="num">${j+1}</span>${kn?esc(kn):`Mission ${j+1}`}</label>${on&&!kn?nameInput(id,j):""}</div>`}).join("");
   const all=d<n?`<div class="m"><button class="btn" type="button" data-all="${i}">Tick the whole chapter</button></div>`:"";
   const op=OPT[i]?`<div class="m oh">Optional missions, not counted in the total</div>`+OPT[i].map((nm,j)=>{const id=`o${i}-${j+1}`,on=S.o["c"+i][j];return `<div class="m${on?" on":""}"><input type="checkbox" id="${id}" data-o="${i}" data-j="${j}"${on?" checked":""}><label for="${id}"><span class="num">·</span>${esc(nm)} <span class="opt">(optional)</span></label></div>`}).join(""):"";
-  return `<details class="ch${d===n?" done":""}" id="ch${i}"><summary><span class="chn">Chapter ${i+1}${TITLES[i]?`<small class="ct">${esc(TITLES[i])}</small>`:""}</span><span class="cnt">${d} / ${n}</span><span class="chev" aria-hidden="true">›</span>${bar(d,n,0)}</summary><div>${ms}${all}${op}</div></details>`}).join("");
- open.forEach((o,i)=>{if(o&&$("ch"+i))$("ch"+i).open=true})}
+  return `<details class="ch${d===n?" done":""}" id="ch${i}"><summary><span class="chn">Chapter ${i+1}${TITLES[i]?`<small class="ct">${esc(TITLES[i])}</small>`:""}</span><span class="cnt">${d} / ${n}</span><span class="chev" aria-hidden="true">›</span>${bar(d,n,0)}</summary><div>${ms}${all}${op}${pnrHTML(i)}</div></details>`}).join("");
+ open.forEach((o,i)=>{if(o&&$("ch"+i))$("ch"+i).open=true});
+ $("chapters").querySelectorAll("[data-flag]").forEach(el=>el.checked=!!S.f[el.dataset.flag]);clCounts()}
 function refreshChapter(i){const el=$("ch"+i),a=S.m["c"+i],n=CH[i],d=a.filter(Boolean).length;
  el.classList.toggle("done",d===n);el.querySelector(".cnt").textContent=`${d} / ${n}`;el.querySelector(".bar i").style.width=d/n*100+"%"}
 
 /* ---------- counters ---------- */
 const HOOPS=[["hoops","Basketball hoops scored","A hoop counts once you score at it",100,90]];
-const LISTS={col100:C100,colExtra:CX,wildTotal:WT,wildGroups:WG,dbase:DB,stuntTotal:STT,stuntGroups:SG,hoopRow:HOOPS,ahRow:ARTC,tenRow:TENC};
+const SHOPS=[["sh-cloth","Clothing stores","Casual & street, sportswear, formal, souvenir & swimwear, and thrift",67,0],["sh-shoe","Footwear stores","",17,0],["sh-hair","Hair & beauty salons","Barbers, unisex and beauty salons. Lucia can do nails and make-up at the beauty salons.",18,0],["sh-tat","Tattoo studios","Each one has its own designs",11,0],["sh-elec","Electronics stores","Phone cases and headphones",15,0],["sh-gun","Gun stores","Ammu-Nation and the independents",24,0],["sh-mod","Mod shops","",14,0],["sh-conv","Convenience stores","",72,0]];
+const LISTS={shopRows:SHOPS,col100:C100,colExtra:CX,wildTotal:WT,wildGroups:WG,dbase:DB,stuntTotal:STT,stuntGroups:SG,hoopRow:HOOPS,ahRow:ARTC,tenRow:TENC};
 const ALL=Object.values(LISTS).flat();
 function rowHTML([k,label,sub,total,need]){const v=S.c[k]||0,auto=k in AUTO;
  const right=need?(v>=need?`<span class="ok">100% target met</span>`:`${need-v} more for 100%`):(total&&v>=total?`<span class="ok">Complete</span>`:"");
@@ -695,8 +757,10 @@ const checklist=(id,title,items,need,fold)=>{const list=`<div class="cl">${items
 function clCounts(){document.querySelectorAll("[data-cl]").forEach(w=>{const b=w.querySelectorAll("input[data-flag]"),n=[...b].filter(x=>x.checked).length;w.querySelector(".clc").textContent=`${n} of ${b.length}`})}
 const FISH=["American Eel", "Atlantic Spadefish", "Atlantic Spanish Mackerel", "Atlantic Tarpon", "Atlantic Thread Herring", "Black Drum", "Black Grouper", "Bluegill", "Bluestriped Grunt", "Candy Fish", "Channel Catfish", "Cobia", "Common Snook", "Great Barracuda", "Greater Amberjack", "Green Moray Eel", "Hogfish", "Lake Chubsucker", "Largemouth Bass", "Leonida Gar", "Littlehead Porgy", "Mahi Mahi", "Northern Red Snapper", "Permit", "Red Lionfish", "Redbreast Sunfish", "Redfin Pickerel", "Rock Sea Bass", "Salt Fish", "Spotted Moray Eel", "Stoplight Parrotfish", "Striped Bass", "Tiger Grouper", "Yellowfin Tuna", "Yellowtail Snapper"];
 $("mgList").innerHTML=checklist("mg","Mini golf courses played",[["King Gator Adventure Golf","Buckskin Swamp, Vice-Dale County"],["Frontier Adventure Golf","Waning Sands, Leonard County"],["Dino Golf Challenge","Frogswater, Kelly County"]],"Finish any two for 100%.");
+const MED=[["Jason's House Balcony","Key Lento. Missable: Chapter 1 only, with Lucia after Down to Earth"],["Smooth Sand (Jason)","Sandbar off Capri, Mariana County"],["Smooth Sand (Lucia)",""],["Swamp (Jason)","Buckskin Swamp, Kelly County"],["Swamp (Lucia)",""],["Camp Moonflower (Jason)","Emerald River, Kelly County"],["Camp Moonflower (Lucia)",""],["Red Rocks (Jason)","Near Manifest Canyon"],["Red Rocks (Lucia)",""],["Water Wheel (Jason)","South Moreau, Lummox County"],["Water Wheel (Lucia)",""],["Jutting Cliff (Jason)","Mount Kalaga National Park"],["Jutting Cliff (Lucia)",""],["Waterfall (Jason)","Northwest of Tallaloko, Lummox County"],["Waterfall (Lucia)",""],["Seaside (Jason)","Waning Sands, Leonard County"],["Seaside (Lucia)",""],["Mount Kalaga Summit","Only appears once all the others are done"]];
 $("actStubs").innerHTML=[
  ["a-fishing","Fishing","Catch and release only. The game tracks every species you land, so here are all 35 to tick off.",checklist("fish","Species caught",FISH.map(f=>[f]),"","Show all 35 species")],
+ ["a-meditation","Meditation","Ten quiet spots around the state, each marked with a mat. Meditating sharpens your Focus, which steadies your aim. Most spots can be done once as Jason and once as Lucia, which makes 18 in all.",checklist("med","Meditations done",MED,"Any 15 count for 100%, and all 18 earn a trophy. The second character can meditate at a spot once you've finished Coffee Break in Chapter 2.","Show all 18 meditations")],
  ["a-hunting","Hunting","Mount Kalaga National Park is the home of Leonida's hunting.",""],
  ["a-golf","Golf","Two full-size courses to play.",checklist("golf","Courses played",[["Leaf Links Golf Challenge","Vice Beach"],["Mount Hailes Golf Challenge","Waning Sands, Leonard County"]])],
  ["a-basketball","Basketball","Courts all over the state, rooftops included.",`<div id="hoopRow"></div>`],
@@ -708,10 +772,10 @@ $("cocktails").innerHTML=COCKTAILS.filter(d=>d.k==="take").map(d=>`<article clas
 <p class="dw">${esc(d.w)} </p>
 <ul>${d.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="dm2">${esc(d.m)}</p>${d.f?`<p class="df">${esc(d.f)}</p>`:""}</article>`).join("");
 
-const VEN={club:[["nine1nine","NINE1NINE","Nightclub in Downtown Vice City."],["vault","The Vault","A more traditional nightclub, just north of Downtown Vice City."],["jack","Jack of Hearts","Strip club and nightclub hybrid in Crosstown, Vice City."],["delights","Delights Cabaret","Port Gellhorn's strip club, a short walk from the Starlet Motel."]],
+const VEN={shop:[["inked","The Inked Mermaid","Tattoo studio in Key Lento, handy for a first bit of ink."],["barnacle","Barnacle Beauties","Unisex salon down in the Keys."],["crossheart","Cross My Heart Tattoos","Vice City tattoo studio, north of Panos Plaza."],["phils","Phil's Ammu-Nation","The series' favourite gun counter, now in Vice-Dale County."]],club:[["nine1nine","NINE1NINE","Nightclub in Downtown Vice City."],["vault","The Vault","A more traditional nightclub, just north of Downtown Vice City."],["jack","Jack of Hearts","Strip club and nightclub hybrid in Crosstown, Vice City."],["delights","Delights Cabaret","Port Gellhorn's strip club, a short walk from the Starlet Motel."]],
 bar:[["rusty","The Rusty Anchor","Key Lento's dive bar: bait, beer and boat gossip."],["effluvia","Effluvia","Rooftop bar and lounge on Vice Beach."],["hoodwinks","Hoodwinks Liquor Bar","Neighbourhood bar in Crosstown, Vice City."],["thirsty","The Thirsty Wolf","Bar in Vice-Dale County."],["chickys","Chicky's Tiki Bar","Tiki bar down in the Keys."],["mutineer","The Cheeky Mutineer","Keys bar for the sunburnt and the thirsty."],["manatee","Manatee's Rest","Waterside bar in the Keys."],["hoghouse","The Hog House Bar","Kelly County bar. Expect bikes outside."]],
 eat:[["hanks","Hank's Waffles","Waffle-house diner on the Gulf coast, around Port Gellhorn."],["burgershot","Burger Shot","The series classic is back, but there's only one, in Ocean Beach."],["pollo","Pollo Diablo","Leonida's biggest fast-food chain, with five branches."],["tacobomb","Taco Bomb","Roadside taco chain out in the sticks."],["valentins","Valentin's Cuban Cuisine","Cuban kitchen in Vice City."],["reggies","Reggie's Family Soul Food","Soul food spot in Vice City."],["blend","Blend Coffee House","Vice City coffee stop."]]};
-const VBOX={club:"vClubs",bar:"vBars",eat:"vEats"};
+const VBOX={club:"vClubs",bar:"vBars",eat:"vEats",shop:"vShops"};
 function renderVenues(){for(const t in VBOX){
  const seeded=VEN[t].map(([k,n,l])=>stub("v-"+k,n,esc(l),"NOT WRITTEN UP YET"));
  const mine=S.v.filter(x=>x.t===t).map(x=>stub("u-"+x.id,x.n,`${x.a?`<span class="pl">${esc(x.a)}</span>. `:""}${esc(x.d)} <button class="rmv" type="button" data-rmv="${x.id}">Remove</button>`,"YOUR FIND"));
@@ -738,7 +802,7 @@ function renderStations(){
 <div class="split st"><div><div class="shot logo" data-img="${x.img||"r-"+x.k}"></div>${x.cap?`<p class="cap">${esc(x.cap)}</p>`:""}</div>
 <div class="facts cy"><h4>On air</h4><dl>${x.facts.map(([d,v])=>`<dt>${d}</dt><dd>${v}</dd>`).join("")}<dt>TRACKS</dt><dd>${x.tracks.length}</dd></dl></div></div>
 ${x.desc}
-<div class="box rf"><h4>My ${esc(x.name)} top five</h4><div class="top5">${[0,1,2,3,4].map(i=>`<label>${i+1}<select data-t5="${x.k}" data-i="${i}" aria-label="${esc(x.name)} top five, number ${i+1}"><option value="">Choose a track</option>${opts}</select></label>`).join("")}</div></div>
+<div class="box rf"><h4>My ${esc(x.name)} top five</h4><div class="top5">${[0,1,2,3,4].map(i=>`<label>${i+1}<select data-t5="${x.k}" data-i="${i}" aria-label="${esc(x.name)} top five, number ${i+1}"><option value="">Choose a track</option>${opts}</select></label>`).join("")}</div><p class="qz" id="qz-${x.k}"></p></div>
 <details class="more"><summary>Show all ${x.tracks.length} tracks</summary><ol class="tl">${x.tracks.map(([a,t])=>`<li><b>${esc(a)}</b> <span>${esc(t)}</span></li>`).join("")}</ol></details>
 <div class="notes" data-note="${x.k==="flash"?"radio":"r-"+x.k}"></div></article>`}).join("")}
 renderStations();
@@ -746,9 +810,44 @@ document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]");if
 
 
 /* ---------- stats + saving ---------- */
+
+/* ---------- strangers & freaks ---------- */
+const SF=[["merle", "Dr. Merle", "Any chapter", 1, [["The Final Flush", ""]]], ["freddie", "Freddie", "Any chapter", 1, [["Retest Freddie's Defenses", ""]]], ["dodos", "Dodos Rising", "Any chapter", 0, [["Bring Out the Chimp", ""], ["Sisters of the Sea", ""], ["Twin Flames", "Lucia only"], ["Dodo, Rise!", "Lucia only"]]], ["scarlet", "Scarlet", "Any chapter", 0, [["Scarlet Sun", ""]]], ["shirley", "Shirley", "Chapter 1", 0, [["Get Shirley's Rum", "Missable: before Tourist Trap"], ["Steal the Scooter", "Missable: before Tourist Trap"]]], ["kenton", "Kenton", "Chapter 1", 0, [["Search the Dive Sites", ""], ["Check in with Kenton", "Jason only"], ["Maritime Dispute", "Jason only"]]], ["cal", "Cal", "Chapter 1", 0, [["Catch a Bigger Fish", ""]]], ["kirk", "Kirk", "Chapter 1", 1, [["Skunk Apeology 101", ""], ["Search for Tree Effigies", ""], ["Help Kirk Find Mr. Mangrove", "Jason or Lucia, depending on your game"]]], ["kyle", "Kyle", "Chapter 2", 1, [["McKittrick Farm", "Save before this one"], ["Collect Chemicals for Kyle", ""], ["Buddy? (Check on Kyle)", ""]]], ["alvan", "Alvan", "Chapter 2", 1, [["Gellhorn's Missing Tourists", ""], ["Missing Person", ""]]], ["moses", "Moses", "Chapter 2", 0, [["Steal Vehicles for Moses", ""], ["Collect Moses' Gift", ""]]], ["bret", "Bret Vogel", "Chapter 2", 0, [["Veteran Hunted", "Jason only"], ["Bret's Target Decks", "Jason only"]]], ["billy", "Billy", "Chapter 2", 0, [["Thrillbillies", ""], ["Twist Wrist, Smash, Grab", ""], ["Mall Rats", "Solo"], ["The Impaler", ""], ["Hometown Heroes", ""]]], ["yago", "Yago", "Chapter 3", 1, [["Join a Street Race", ""], ["Bumper to Bumper", "Jason only"], ["Race Against Yago", "Missable and time-sensitive"], ["Brother to Brother", "Jason only"]]], ["andy", "Andy", "Chapter 3", 0, [["Climbing the Cellerichain", "Lucia only"], ["Pay the Cellerica Fee", "Lucia only"], ["Peach!", "Lucia only"], ["Read the Label", "Lucia only"], ["Puff Puff Pass", "Lucia only"]]], ["yasmani", "Yasmani", "Chapter 3", 0, [["Yasmani's Jewelry Jobs", ""], ["Yasmani's ATM Jobs", ""], ["Yasmani's Payday Loans Jobs", ""], ["Steal the Gold Blammer", ""], ["Yasmani's Bank Jobs", ""], ["That's Where the Money Is...", "Chapter 4"], ["Tail the Security Van", "Chapter 4"]]], ["randy", "Randy", "Chapter 3", 0, [["Randy's Wish List", ""], ["¡Dale Mamba!", ""], ["Mansion Thrax", ""], ["Delivery Day", ""], ["Collect the Tempesta", ""]]], ["tyrone", "Tyrone", "Chapter 3", 0, [["Kitty Litter Labs", ""], ["Spin on This", ""]]], ["dunk", "Dunk", "Chapter 3", 0, [["Dunk's Robbery Tips", ""]]], ["papa", "Papa Audacity", "Chapter 3", 1, [["The Unknown Stuntman", ""], ["Trial by Tire", "Same character as the last job"], ["Quit Your Job, Sell Your House", "Needs both Jason and Lucia"], ["AudaCity Stunts", ""], ["Catching a Whale", ""], ["The Audacity", ""]]], ["jose", "Jose Bermudez", "Chapter 3", 0, [["President Russo's Bunkers", ""], ["Project Rumba", ""]]], ["eddie", "Eddie Acosta", "Chapter 4", 0, [["Attend Eddie Acosta's Party", "Solo"]]], ["pete", "Pilot Pete", "Chapter 4", 1, [["The Last Mile: Passing the Torch", "Jason only"], ["The Last Mile: Backseat Pilot", "Jason only"], ["Pete's Deliveries: Southpoint Airfield", "Jason only"], ["Pete's Deliveries: Avery Allen & Co.", "Jason only"], ["Deliver Packages", "Jason only"]]], ["shayna", "Shayna", "Chapter 4, after Lawyer Up", 0, [["This Is a Free Call From…", "Lucia only. Missable: before Sunset"]]]],SECRET=[["UFO Abduction", "Any chapter, in three parts"], ["Manhunt (Hyde Island)", "Any chapter"], ["Mushroom Trip (Obstacle Course)", "Any chapter"], ["Defeat Satan", "Chapter 2"], ["Capri Cops", "Chapter 2, after Coffee Break"], ["No Paws Clause", "Chapter 3"]],PNR=[{"p": "Tourist Trap", "w": "Starting it takes your cash, your BuckMe balance, Jason's house and your cars, so spend up first.", "i": [["Get Shirley's Rum and Steal the Scooter", ""], ["Buy Lucia's necklace", ""], ["Donnie's .38 revolver", ""], ["Donnie's aviator sunglasses", ""], ["Lucia's sunglasses", ""], ["Andy's jacket", ""], ["Books and magazines at Jason's house", ""], ["Balcony meditation with Lucia", ""], ["Macizo cigars", "Reported by one guide"], ["Ring the Bell!", "Reported by one guide"]]}, {"p": "Checking Out", "w": "It needs every other Chapter 2 mission done and $15,000, and you lose the Starlet Motel for good.", "i": [["Gutterball shotgun from the Starlet Motel", ""], ["Collectible cards and magazines in the motel", ""], ["Delights Cabaret pool opponent", ""], ["Kyle's questline", "Save before McKittrick Farm"], ["Hourglass jobs", ""], ["Wyman's Dominator", "Reported by one guide"], ["Pay rent early to get Lucia's necklace back", "Reported by one guide"]]}, {"p": "The Cartel Heist", "w": "Guides disagree on whether this chapter has a hard cut-off, so treat the heist as one to be safe.", "i": [["Vanessa's Growler", ""], ["Monty's 1992 pistol", ""], ["Gil's Kalinga .50", ""], ["Boobie's Bricks", ""], ["Race Against Yago", ""], ["Dubious Provenance parts 2 and 3", ""], ["Cars on the Y Hotel driveway", ""], ["Magazines in the Bayside apartment", ""], ["Bret's hunting rifle", "Guides disagree, so get it now"]]}, {"p": "Sunset", "w": "It starts when you pick up the note at the Y Hotel front desk, so don't collect it until you're ready.", "i": [["Bad Driver! (Felipe)", ""], ["This Is a Free Call From… (Shayna)", "Lucia only"], ["Pilot Pete's questline", "Reported by one guide"], ["Free Status Auto Imports cars", "Reported by one guide"], ["Yasmani's bank vault jobs", "Reported by one guide"], ["Francisco's LMG", "Reported by one guide"], ["Pilot Pete's KZ-59", "Reported by one guide"], ["Dre'Quan's Nagasaki bike", "Reported by one guide"]]}];
+const sfKey=n=>"sf-"+slug(n);
+function renderSF(){const open=[...document.querySelectorAll(".sfq")].map(d=>d.open);
+ const card=(id,name,when,star,jobs)=>`<details class="sfq" data-sf="${id}"><summary><b>${star?'<span class="star" title="Counts for the trophy">★</span> ':""}${esc(name)}</b><small>${esc(when)}</small><span class="sfc"></span></summary><div class="cl">${jobs.map(([n,sub])=>`<label><input type="checkbox" data-flag="${sfKey(n)}"><span>${esc(n)}${sub?` <small>${esc(sub)}</small>`:""}</span></label>`).join("")}</div></details>`;
+ $("sfList").innerHTML=SF.map(([k,n,w,t,j])=>card(k,n,w,t,j)).join("")+`<details class="more"><summary>Show the secret strands (spoilers)</summary>${card("secret","Secret strands","Easy to miss",0,SECRET)}</details>`;
+ document.querySelectorAll(".sfq").forEach((d,i)=>{if(open[i])d.open=true});
+ $("sfList").querySelectorAll("[data-flag]").forEach(el=>el.checked=!!S.f[el.dataset.flag]);sfCounts()}
+function sfCounts(){let tro=0;
+ document.querySelectorAll(".sfq").forEach(d=>{const b=d.querySelectorAll("input[data-flag]"),n=[...b].filter(x=>x.checked).length;d.querySelector(".sfc").textContent=`${n}/${b.length}`;d.classList.toggle("done",n===b.length)});
+ SF.forEach(([k,n,w,t,j])=>{if(t&&j.every(([m])=>S.f[sfKey(m)]))tro++});
+ if($("sfTrophy"))$("sfTrophy").innerHTML=`<h4>Strangers &amp; Freaks trophy</h4>${tro} of 8 trophy strands finished${tro>=8?" — trophy earned":""}.`;return tro}
+const pnrHTML=i=>{const c=PNR[i];if(!c)return"";return `<div class="pnr"><h4>Before you move on</h4><p><b>Point of no return: ${esc(c.p)}.</b> ${esc(c.w)} There's no mission replay, so make a manual save in a spare slot first.</p>${checklist("pnr"+i,"Missables",c.i)}</div>`};
+/* ---------- what's left ---------- */
+const TABOF=k=>WT.some(r=>r[0]===k)||WG.some(r=>r[0]===k)?"wildlife":k==="hoops"?"activities":"collectibles";
+function goals(){const out=[],done=Object.values(S.m).reduce((s,a)=>s+a.filter(Boolean).length,0);
+ out.push({l:"Story missions",have:done,need:TOTAL,tab:"missions"});
+ for(const g of GOALS){const def=ALL.find(r=>r[0]===g[0])||g;out.push({l:def[1]||g[0],have:S.c[g[0]]||0,need:g[4],tab:TABOF(g[0])})}
+ const cnt=p=>Object.keys(S.f).filter(k=>k.startsWith(p)).length;
+ out.push({l:"Mini golf courses",have:cnt("mg-"),need:2,tab:"activities"});
+ out.push({l:"Pool opponents beaten",have:cnt("pool-"),need:5,tab:"activities"});
+ return out}
+function renderLeft(){if(!$("leftList"))return;const g=goals(),row=x=>`<a class="lrow" href="#${x.tab}"><div class="lt">${esc(x.l)}<span>${x.have>=x.need?"Done":`${x.need-x.have} more`}</span></div>${bar(Math.min(x.have,x.need),x.need)}<small>${x.have} of ${x.need} needed</small></a>`;
+ const todo=g.filter(x=>x.have<x.need),fin=g.filter(x=>x.have>=x.need);
+ $("leftList").innerHTML=todo.length?todo.map(row).join(""):`<p class="note">Nothing left. That's 100%.</p>`;
+ $("leftDone").innerHTML=fin.length?fin.map(row).join(""):`<p class="note">Nothing finished yet.</p>`;
+ $("leftDoneW").querySelector("summary").textContent=`Done (${fin.length})`;
+ const med=Object.keys(S.f).filter(k=>k.startsWith("med-")).length,tro=SF.filter(([k,n,w,t,j])=>t&&j.every(([m])=>S.f[sfKey(m)])).length;
+ $("leftExtra").innerHTML=[{l:"Strangers & Freaks trophy strands",have:tro,need:8,tab:"missions"},{l:"All 18 meditations (Positive Mental Attitude)",have:med,need:18,tab:"activities"}].map(row).join("")}
+/* ---------- qobuz ---------- */
+const QZ=q=>"https://www.qobuz.com/gb-en/search?q="+encodeURIComponent(q);
+function renderQz(k){const el=$("qz-"+k);if(!el)return;const picks=(S.t5[k]||[]).filter(Boolean);
+ el.innerHTML=picks.length?`Find on Qobuz: `+picks.map(v=>`<a href="${QZ(v.replace(/\s+[–-]\s+/," "))}" target="_blank" rel="noopener">${esc(v.split(/\s+[–-]\s+/).pop())} ↗</a>`).join(""):""}
+
 function stats(){const done=Object.values(S.m).reduce((s,a)=>s+a.filter(Boolean).length,0);
- $("sStory").textContent=`${done}/${TOTAL}`;const met=GOALS.filter(g=>(S.c[g[0]]||0)>=g[4]).length+(done===TOTAL?1:0);
- $("sGoals").textContent=`${met}/${GOALS.length+1}`;
+ $("sStory").textContent=`${done}/${TOTAL}`;const gl=goals(),met=gl.filter(x=>x.have>=x.need).length;
+ $("sGoals").textContent=`${met}/${gl.length}`;renderLeft();
  $("code").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
 let db=null,uid=null,ref=null,timer=null,writing=false,again=false;
 const SYNC_OK="Saved to your account, so it follows you between devices";
@@ -765,8 +864,8 @@ for(const el of document.querySelectorAll("[data-img]")){try{const v=localStorag
 document.addEventListener("change",async e=>{const t=e.target;
  if(t.dataset.up){const f=t.files&&t.files[0];if(!f)return;const k=t.dataset.up,el=t.closest("[data-img]");const lab=el.querySelector("label");if(lab)lab.firstChild.textContent="Saving…";
   try{const d=await shrink(f);await saveImg(k,d)}catch(err){alertMsg("That image couldn't be read. Try a JPG or PNG.")}document.querySelectorAll(`[data-img="${k}"]`).forEach(renderShot);return}
- if(t.dataset.t5){const k=t.dataset.t5;(S.t5[k]=S.t5[k]||["","","","",""])[+t.dataset.i]=t.value.slice(0,160);save();return}
- if(t.dataset.flag){if(t.checked)S.f[t.dataset.flag]=1;else delete S.f[t.dataset.flag];clCounts();save();return}
+ if(t.dataset.t5){const k=t.dataset.t5;(S.t5[k]=S.t5[k]||["","","","",""])[+t.dataset.i]=t.value.slice(0,160);renderQz(k);save();return}
+ if(t.dataset.flag){if(t.checked)S.f[t.dataset.flag]=1;else delete S.f[t.dataset.flag];clCounts();sfCounts();if(t.dataset.flag.startsWith("med-")){const n=Object.keys(S.f).filter(k=>k.startsWith("med-")).length;if(n)S.c.medit=n;else delete S.c.medit;refreshRow("medit")}save();return}
  if(t.dataset.o!==undefined){S.o["c"+t.dataset.o][+t.dataset.j]=t.checked;t.closest(".m").classList.toggle("on",t.checked);save();return}
  if(t.matches("[data-c]")){const i=+t.dataset.c,j=+t.dataset.j;S.m["c"+i][j]=t.checked;const row=t.closest(".m");row.classList.toggle("on",t.checked);
   let nm=row.querySelector(".nm");if(t.checked&&!nm&&!known(i,j))row.insertAdjacentHTML("beforeend",nameInput(t.id,j));else if(!t.checked&&nm)nm.remove();refreshChapter(i);save();return}
@@ -783,18 +882,37 @@ document.addEventListener("click",async e=>{const ab=e.target.closest("[data-all
  const k=b.dataset.k,def=ALL.find(r=>r[0]===k);let v=(S.c[k]||0)+(+b.dataset.d);v=Math.max(0,def[3]?Math.min(def[3],v):v);
  if(v)S.c[k]=v;else delete S.c[k];refreshRow(k);save();const nb=document.querySelector(`.step button[data-k="${k}"][data-d="${b.dataset.d}"]`);if(nb)nb.focus()});
 
+$("copyTop").addEventListener("click",async()=>{const b=$("copyTop"),lines=[];
+ STATIONS.forEach(x=>{const p=(S.t5[x.k]||[]).filter(Boolean);if(p.length){lines.push(`${x.name} top five`);p.forEach(v=>lines.push(v.replace(/\s+–\s+/," - ")));lines.push("")}});
+ if(!lines.length){b.textContent="Pick some tracks first";setTimeout(()=>b.textContent="Copy all my top fives",2500);return}
+ const txt=lines.join("\n").trim();try{await navigator.clipboard.writeText(txt);b.textContent="Copied"}catch(e){prompt("Copy your list:",txt);b.textContent="Copy all my top fives"}setTimeout(()=>b.textContent="Copy all my top fives",2500)});
+$("dlBak").addEventListener("click",async()=>{const d=new Date(),stamp=d.toISOString().slice(0,10),name=`leonida-backup-${stamp}.json`;
+ const data=JSON.stringify({app:"leonida-field-guide",v:1,at:d.toISOString(),state:S,img:IMG}),msg=$("bakMsg"),done=()=>msg.textContent=`Backup saved as ${name}, with ${Object.keys(IMG).length} photos.`;
+ let dl=null;try{if(window.claude&&claude.use)dl=await claude.use("downloads")}catch(e){}
+ if(dl){try{await dl.save({filename:name,data});done()}catch(e){msg.textContent=e&&e.code==="declined"?"Backup cancelled.":"Downloads aren't available here, so copy the progress code below instead."}return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);done()});
+$("ldBak").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+ try{const o=JSON.parse(await f.text());if(!o||o.app!=="leonida-field-guide"||!o.state)throw 0;
+  S=clean(o.state);let n=0;const im=o.img&&typeof o.img==="object"?o.img:{};
+  for(const k in im)if(/^[a-z0-9-]{1,40}$/i.test(k)&&typeof im[k]==="string"&&im[k].startsWith("data:image/")&&im[k].length<400000){await saveImg(k,im[k]);n++}
+  renderAll();renderShots();save();$("bakMsg").textContent=`Restored your progress from ${f.name}${n?`, with ${n} photos`:""}.`}
+ catch(err){$("bakMsg").textContent="That file isn't a Leonida Field Guide backup."}});
 $("copy").addEventListener("click",async()=>{const b=$("copy");try{await navigator.clipboard.writeText($("code").value);b.textContent="Copied"}catch(e){$("code").select();b.textContent="Select and copy the code above"}setTimeout(()=>b.textContent="Copy code",2500)});
 $("restore").addEventListener("click",()=>{const b=$("restore");try{S=clean(JSON.parse(decodeURIComponent(escape(atob($("code").value.trim())))));renderAll();save();b.textContent="Restored"}catch(e){b.textContent="That code didn't work"}setTimeout(()=>b.textContent="Restore from code",2500)});
 let armed=false;$("reset").addEventListener("click",()=>{const b=$("reset");if(!armed){armed=true;b.textContent="Tap again to wipe all progress";setTimeout(()=>{armed=false;b.textContent="Reset everything"},4000);return}
  armed=false;b.textContent="Reset everything";S=clean(null);renderAll();save()});
 
+$("sForm").addEventListener("submit",e=>{e.preventDefault();const n=$("sName").value.trim();if(!n)return;
+ S.v.push({id:Math.random().toString(36).slice(2,10).replace(/[^a-z0-9]/g,"x").padEnd(6,"x"),n:n.slice(0,60),t:"shop",a:$("sArea").value.trim().slice(0,60),d:$("sDesc").value.trim().slice(0,140)});
+ ["sName","sArea","sDesc"].forEach(id=>$(id).value="");renderVenues();renderNotes();renderShots();save();alertMsg(`Added ${n}`)});
 $("vForm").addEventListener("submit",e=>{e.preventDefault();const n=$("vName").value.trim();if(!n)return;
  S.v.push({id:Math.random().toString(36).slice(2,10).replace(/[^a-z0-9]/g,"x").padEnd(6,"x"),n:n.slice(0,60),t:$("vType").value,a:$("vArea").value.trim().slice(0,60),d:$("vDesc").value.trim().slice(0,140)});
  ["vName","vArea","vDesc"].forEach(id=>$(id).value="");renderVenues();renderNotes();renderShots();save();alertMsg(`Added ${n}`)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rmv]");if(!b)return;const id=b.dataset.rmv,x=S.v.find(v=>v.id===id);
  if(b.dataset.armed){S.v=S.v.filter(v=>v.id!==id);delete S.notes["u-"+id];saveImg("u-"+id,null);renderVenues();renderNotes();renderShots();save()}
  else{b.dataset.armed=1;b.textContent="Tap again to remove";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Remove"}},3500)}});
-function renderAll(){document.querySelectorAll("[data-flag]").forEach(el=>el.checked=!!S.f[el.dataset.flag]);clCounts();renderChapters();renderCounters();renderVenues();renderNotes();
+function renderAll(){renderSF();STATIONS.forEach(x=>renderQz(x.k));document.querySelectorAll("[data-flag]").forEach(el=>el.checked=!!S.f[el.dataset.flag]);clCounts();renderChapters();renderCounters();renderVenues();renderNotes();
  document.querySelectorAll("[data-t5]").forEach(el=>{const v=(S.t5[el.dataset.t5]||[])[+el.dataset.i]||"";if(v&&![...el.options].some(o=>o.value===v))el.add(new Option(v,v),1);el.value=v});renderShots();stats()}
 renderAll();renderShots();show();
 
@@ -818,7 +936,7 @@ lb.querySelector("button").onclick=close;
 lb.addEventListener("click",e=>{if(e.target===lb)close()});
 im.addEventListener("click",e=>{const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;lb.classList.toggle("zoom");const r2=im.getBoundingClientRect();lb.scrollLeft=fx*r2.width-lb.clientWidth/2;lb.scrollTop=fy*r2.height-lb.clientHeight/2+(lb.scrollTop+r2.top)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))close()});
-document.addEventListener("click",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest(".shot.map")){im.src=t.currentSrc||t.src;lb.classList.add("on");lb.scrollTop=0;document.documentElement.style.overflow="hidden";lb.querySelector("button").focus()}});
+document.addEventListener("click",e=>{const t=e.target;if(t.tagName==="IMG"&&t.closest(".shot.map")){const sm=t.currentSrc||t.src;im.src=sm;if(/images\/map\.jpg/.test(sm)){const big=new Image();big.onload=()=>{if(im.src===sm)im.src=big.src};big.src="images/map-full.jpg"}lb.classList.add("on");lb.scrollTop=0;document.documentElement.style.overflow="hidden";lb.querySelector("button").focus()}});
 })();
 </script>
 </body>
