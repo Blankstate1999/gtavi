@@ -261,7 +261,7 @@ a.stat{text-decoration:none;color:inherit}
 <div class="rsec" id="rsp-keys"><h3>People</h3><div id="rp-keys"></div><article class="entry" id="e-kenton">
 <p class="kicker">CHAPTER 1</p><h2>Kenton</h2><div class="tag neon">finders keepers</div>
 <div class="split">
-<div><div class="shot tall" data-img="kenton"></div><p class="cap">Kenton, behind the counter at Island Dreams.</p></div>
+<div><div class="shot tall" data-img="kenton"></div><p class="cap">Kenton on the Island Dreams dock, speargun at the ready.</p></div>
 <div class="facts cy"><h4>Fact file</h4><dl>
 <dt>JOB</dt><dd>Runs Island Dreams dive shop</dd>
 <dt>WHERE</dt><dd>Key Lento, the Leonida Keys</dd>
@@ -757,9 +757,10 @@ function renderCounters(){for(const t in AUTO)if(groupSum(t))syncTotal(t);for(co
 function refreshRow(k){const def=ALL.find(r=>r[0]===k),el=document.querySelector(`[data-row="${k}"]`);if(!def||!el)return;const t=document.createElement("div");t.innerHTML=rowHTML(def);el.replaceWith(t.firstElementChild);
  for(const t in AUTO)if(AUTO[t].some(g=>g[0]===k)){syncTotal(t);refreshRow(t)}}
 
-const DEF={map:["images/map.jpg","50% 45%","Map of Leonida"],mud:["images/mud.jpg","50% 30%","Mud-covered regulars at the Thrillbilly Mud Club"],"g-fcmc":["images/g-fcmc.jpg","50% 60%","Final Chapter MC riding through town"],"g-m7":["images/g-m7.jpg","50% 30%","M7 members"],keys:["images/keys.jpg","50% 50%","Leonida Keys postcard"],linda:["images/linda.jpg","40% 0","Linda outside the Starlet Motel"],golf:["images/golf.jpg","50% 35%","King Gator Adventure Golf"],flash:["images/flash-sq.jpg","50% 50%","Flash FM logo"]};
+const DEF={map:["images/map.jpg","50% 45%","Map of Leonida"],mud:["images/mud.jpg","50% 30%","Mud-covered regulars at the Thrillbilly Mud Club"],"g-fcmc":["images/g-fcmc.jpg","50% 60%","Final Chapter MC riding through town"],"g-m7":["images/g-m7.jpg","50% 30%","M7 members"],keys:["images/keys.jpg","50% 50%","Leonida Keys postcard"],linda:["images/linda.jpg","40% 0","Linda outside the Starlet Motel"],golf:["images/golf.jpg","50% 35%","King Gator Adventure Golf"],flash:["images/flash-sq.jpg","50% 50%","Flash FM logo"],kenton:["images/kenton.jpg","50% 30%","Kenton with a speargun on the Island Dreams dock"],"p-donnie":["images/p-donnie.jpg","50% 25%","Donnie in a Snappy Hour T-shirt"],"p-shirley":["images/p-shirley.jpg","50% 35%","Shirley in a sun hat, holding her dog"]};
 ["Vice City","Grassrivers","Port Gellhorn","Ambrosia","Mount Kalaga National Park"].forEach((n,i)=>DEF["place"+i]=[`images/place${i}.jpg`,"50% 50%",`${n} postcard`]);
 [["jason","Jason Duval"],["lucia","Lucia Caminos"],["cal","Cal Hampton"],["boobie","Boobie Ike"],["drequan","Dre'Quan Priest"],["dimez","Real Dimez"],["raul","Raul Bautista"],["brian","Brian Heder"]].forEach(([k,n])=>DEF["p-"+k]=[`images/p-${k}.jpg`,"50% 0",`${n} artwork`]);
+DEF["p-jason"]=["images/jason.webp","50% 20%","Jason Duval artwork"];DEF["p-lucia"]=["images/lucia.webp","50% 25%","Lucia Caminos artwork"];
 /* ---------- placeholders ---------- */
 const stub=(key,name,line,badge,tall,extra)=>{const shot=`<div class="shot${tall?" tall":""}" data-img="${key}"></div>`,has=!!DEF[key];
  return `<article class="entry sm${has?" pic":""}"><div class="stub"><h3>${esc(name)}</h3><span class="badge">${badge}</span></div>${line?`<p style="margin:4px 0">${line}</p>`:""}${extra||""}${has?shot:""}<details class="more"><summary>${has?"Add notes":"Add a photo and notes"}</summary>${has?"":shot}<div class="notes" data-note="${key}"></div></details></article>`};
