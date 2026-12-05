@@ -258,7 +258,37 @@ a.stat{text-decoration:none;color:inherit}
 <p class="note"><b>Best for</b> diving, sunsets, boats and keeping a low profile.</p>
 <div class="notes" data-note="keys"></div>
 </article>
-<div class="rsec" id="rsp-keys"><h3>People</h3><div id="rp-keys"></div><article class="entry" id="e-kenton">
+<div class="rsec" id="rsp-keys"><h3>People</h3><article class="entry" id="e-brian">
+<p class="kicker">CHAPTER 1</p><h2>Brian Heder</h2><div class="tag neon">old school</div>
+<div class="split">
+<div><div class="shot tall" data-img="p-brian"></div><p class="cap">Brian, dressed for the Keys and never in a hurry.</p></div>
+<div class="facts"><h4>Fact file</h4><dl>
+<dt>JOB</dt><dd>Drug runner, semi-retired</dd>
+<dt>WHERE</dt><dd>The Leonida Keys</dd>
+<dt>FIRST MET</dt><dd>Chapter 1, as Jason</dd>
+<dt>HOME LIFE</dt><dd>Married to Lori, wife number three</dd>
+<dt>GOOD FOR</dt><dd>Work, a roof and a long story</dd></dl></div>
+</div>
+<p>Brian is a leftover from the golden age of Florida smuggling, when fortunes came in by boat and nobody asked too many questions. These days he prefers to let younger men take the risks. Jason is one of them: he does Brian's dirty work and, in return, lives rent-free in one of Brian's places.</p>
+<p>He's affable, generous with a beer and full of stories, most of which end with somebody else doing the heavy lifting.</p>
+<div class="notes" data-note="p-brian"></div>
+</article>
+<article class="entry" id="e-cal">
+<p class="kicker">CHAPTER 1</p><h2>Cal Hampton</h2><div class="tag neon">they're listening</div>
+<div class="split">
+<div><div class="shot tall" data-img="p-cal"></div><p class="cap">Cal, keeping one ear on the Coast Guard.</p></div>
+<div class="facts cy"><h4>Fact file</h4><dl>
+<dt>WHO</dt><dd>Jason's friend, and another of Brian's crew</dd>
+<dt>WHERE</dt><dd>The Leonida Keys</dd>
+<dt>FIRST MET</dt><dd>Chapter 1, as Jason</dd>
+<dt>OFFERS</dt><dd>Fishing challenges (Catch a Bigger Fish)</dd>
+<dt>HOBBIES</dt><dd>Beer, scanners, suspicion</dd></dl></div>
+</div>
+<p>Cal feels safest at home with a cold beer and the Coast Guard radio crackling in the background. He's certain the government is watching him, so he makes a point of watching it back.</p>
+<p>He's also the man to beat with a rod in your hand: best him in a fishing challenge and there's a trophy in it.</p>
+<div class="notes" data-note="p-cal"></div>
+</article>
+<div id="rp-keys"></div><article class="entry" id="e-kenton">
 <p class="kicker">CHAPTER 1</p><h2>Kenton</h2><div class="tag neon">finders keepers</div>
 <div class="split">
 <div><div class="shot tall" data-img="kenton"></div><p class="cap">Kenton on the Island Dreams dock, speargun at the ready.</p></div>
@@ -696,7 +726,7 @@ Xpansions|Move Your Body
 X-Press 2 ft. David Byrne|Lazy
 Zara Larsson & PinkPantheress|Midnight Sun
 Zara Larsson|Fast Emotion`.split("\n").map(l=>l.split("|"));
-const REGIONS=[["keys","The Keys"],["vicecity","Vice City"],["grassrivers","Grassrivers"],["gellhorn","Port Gellhorn"],["ambrosia","Ambrosia"],["kalaga","Mount Kalaga"]];
+const REGIONS=[["keys","The Keys"],["grassrivers","Grassrivers"],["gellhorn","Port Gellhorn"],["ambrosia","Ambrosia"],["vicecity","Vice City"],["kalaga","Mount Kalaga"]];
 const TABS=[["leonida","Leonida"],...REGIONS,["culture","Culture"],["activities","Activities"],["wildlife","Wildlife"],["radio","Radio"],["progress","Progress"]];
 const ALIAS={places:"leonida",people:"leonida",goingout:"culture",story:"pg-missions",missions:"pg-missions",database:"pg-collect",collectibles:"pg-collect",shopping:"pg-shops",shops:"pg-shops",challenges:"pg-chal",trophies:"pg-troph",left:"pg-left","100":"pg-left"};
 const KEY="leonida-tracker-v1",IKEY="leonida-img-";
@@ -757,7 +787,7 @@ function renderCounters(){for(const t in AUTO)if(groupSum(t))syncTotal(t);for(co
 function refreshRow(k){const def=ALL.find(r=>r[0]===k),el=document.querySelector(`[data-row="${k}"]`);if(!def||!el)return;const t=document.createElement("div");t.innerHTML=rowHTML(def);el.replaceWith(t.firstElementChild);
  for(const t in AUTO)if(AUTO[t].some(g=>g[0]===k)){syncTotal(t);refreshRow(t)}}
 
-const DEF={map:["images/map.jpg","50% 45%","Map of Leonida"],mud:["images/mud.jpg","50% 30%","Mud-covered regulars at the Thrillbilly Mud Club"],"g-fcmc":["images/g-fcmc.jpg","50% 60%","Final Chapter MC riding through town"],"g-m7":["images/g-m7.jpg","50% 30%","M7 members"],keys:["images/keys.jpg","50% 50%","Leonida Keys postcard"],linda:["images/linda.jpg","40% 0","Linda outside the Starlet Motel"],golf:["images/golf.jpg","50% 35%","King Gator Adventure Golf"],flash:["images/flash-sq.jpg","50% 50%","Flash FM logo"],kenton:["images/kenton.jpg","50% 30%","Kenton with a speargun on the Island Dreams dock"],"p-donnie":["images/p-donnie.jpg","50% 25%","Donnie in a Snappy Hour T-shirt"],"p-shirley":["images/p-shirley.jpg","50% 35%","Shirley in a sun hat, holding her dog"]};
+const DEF={map:["images/map.jpg","50% 45%","Map of Leonida"],mud:["images/mud.jpg","50% 30%","Mud-covered regulars at the Thrillbilly Mud Club"],"g-fcmc":["images/g-fcmc.jpg","50% 60%","Final Chapter MC riding through town"],"g-m7":["images/g-m7.jpg","50% 30%","M7 members"],keys:["images/keys.jpg","50% 50%","Leonida Keys postcard"],linda:["images/linda.jpg","40% 0","Linda outside the Starlet Motel"],golf:["images/golf.jpg","50% 35%","King Gator Adventure Golf"],flash:["images/flash-sq.jpg","50% 50%","Flash FM logo"],kenton:["images/kenton.jpg","50% 30%","Kenton with a speargun on the Island Dreams dock"],"p-donnie":["images/donnie.jpg","50% 25%","Donnie in a Snappy Hour T-shirt"],"p-shirley":["images/shirley.jpg","50% 35%","Shirley in a sun hat, holding her dog"]};
 ["Vice City","Grassrivers","Port Gellhorn","Ambrosia","Mount Kalaga National Park"].forEach((n,i)=>DEF["place"+i]=[`images/place${i}.jpg`,"50% 50%",`${n} postcard`]);
 [["jason","Jason Duval"],["lucia","Lucia Caminos"],["cal","Cal Hampton"],["boobie","Boobie Ike"],["drequan","Dre'Quan Priest"],["dimez","Real Dimez"],["raul","Raul Bautista"],["brian","Brian Heder"]].forEach(([k,n])=>DEF["p-"+k]=[`images/p-${k}.jpg`,"50% 0",`${n} artwork`]);
 DEF["p-jason"]=["images/jason.webp","50% 20%","Jason Duval artwork"];DEF["p-lucia"]=["images/lucia.webp","50% 25%","Lucia Caminos artwork"];
@@ -779,7 +809,7 @@ $("artists").innerHTML=stub("a-ahol","AHOL","Miami's own Ahol Sniffs Glue, a fix
  +stub("a-1010","1010","Hamburg-based muralist known for colourful, layered shapes that seem to open up holes in the wall. Five murals to find.","IN THE GAME",false,`<div id="tenRow"></div>`);
 const GANGS=[["g-king", "grassrivers", "Kingfishers", "<span class=\"pl\">Swamp smugglers</span>. Born and bred in the Grassrivers and rarely seen anywhere else. They know the waterways better than anyone, and use them to run contraband in from the coast.", "<div class=\"strip\"><div><b>TURF</b>Grassrivers</div><div><b>OPERATIONS</b>3</div><div><b>KNOWN MEMBERS</b>None named yet</div><div><b>APPEARS IN</b>Gone Fishing (Ch 1), Gear Up (Ch 1), Hey Arnold (Ch 1), Clean Up After Donnie (Ch 1), Swamped (Ch 1)</div></div>"], ["g-lpn", "grassrivers", "La Polilla Negra", "<span class=\"pl\">Cartel</span>. Colombia's biggest and most feared cartel, built on ex-paramilitaries, and the only foreign cartel with its own bases in Leonida.", "<div class=\"strip\"><div><b>TURF</b>Watson Bay and the north-west edge of the Grassrivers</div><div><b>OPERATIONS</b>2</div><div><b>KNOWN MEMBERS</b>None named yet</div><div><b>APPEARS IN</b>The Cartel Heist (Ch 3)</div></div>"], ["g-kolt", "gellhorn", "Kolt & Associates", "<span class=\"pl\">Small-town racket</span>. A Port Gellhorn crew who keep the town's pill trade ticking over from bowling alleys, warehouses and run-down motels.", "<div class=\"strip\"><div><b>TURF</b>Port Gellhorn</div><div><b>OPERATIONS</b>5</div><div><b>KNOWN MEMBERS</b>Declan, Doctor Bill's pill contact</div><div><b>APPEARS IN</b>Slam Dunk (Ch 2)</div></div>"], ["g-fcmc", "ambrosia", "Final Chapter MC", "<span class=\"pl\">Outlaw biker club</span>. Leonida's biker gang, rooted in Ambrosia, where the sugar refinery is the main employer and the club, by Rockstar's account, supplies most of everything else. Colours: black.", "<div class=\"strip\"><div><b>TURF</b>Around Ambrosia</div><div><b>OPERATIONS</b>4</div><div><b>KNOWN MEMBERS</b>None named yet</div><div><b>APPEARS IN</b>Clear Skies (Ch 1), Collect Chemicals for Kyle (Ch 2, Strangers &amp; Freaks)</div></div>"], ["g-m7", "vicecity", "M7 (Marabunta Grande)", "<span class=\"pl\">Street gang</span>. A Salvadoran-rooted gang carried over from GTA V.", "<div class=\"strip\"><div><b>TURF</b>Hamlet, plus one spot up north</div><div><b>OPERATIONS</b>2</div><div><b>KNOWN MEMBERS</b>None named yet</div><div><b>APPEARS IN</b>Mami Knows Best (Ch 3), South Leonida Real Estate (Ch 3)</div></div>"], ["g-san", "vicecity", "San4San", "<span class=\"pl\">Street gang</span>. A long-established Haitian gang woven into the community of La Perle, with a hand in both Vice City's music scene and its drug trade.", "<div class=\"strip\"><div><b>TURF</b>La Perle and northern Vice City</div><div><b>OPERATIONS</b>5</div><div><b>KNOWN MEMBERS</b>Raymond</div><div><b>APPEARS IN</b>None confirmed yet</div></div>"], ["g-ptt", "vicecity", "PTT Youngin$", "<span class=\"pl\">Street gang</span>. Southside's loudest crew, easy to spot in neon blue, pink and green. Ultimate Edition owners get an extra raid on their compound.", "<div class=\"strip\"><div><b>TURF</b>Southside, Vice City</div><div><b>OPERATIONS</b>2</div><div><b>KNOWN MEMBERS</b>None named yet</div><div><b>APPEARS IN</b>No story missions yet. The Ultimate Edition compound raid opens after Boobie Time (Ch 3)</div></div>"], ["g-guardia", "vicecity", "The Guardia Brothers", "<span class=\"pl\">Vice City crew</span>. A crew based in Little Cuba, Vice City's Cuban quarter.", "<div class=\"strip\"><div><b>TURF</b>Little Cuba</div><div><b>OPERATIONS</b>3</div><div><b>KNOWN MEMBERS</b>One of the brothers, unnamed</div><div><b>APPEARS IN</b>Brother to Brother (Ch 3, Yago's Strangers &amp; Freaks strand)</div></div>"]];
 REGIONS.forEach(([r])=>{const el=$("rg-"+r);if(el)el.innerHTML=GANGS.filter(g=>g[1]===r).map(([k,_,n,l,x])=>stub(k,n,l,NW,false,x)).join("")});
-$("rp-keys").innerHTML=["brian","cal"].map(mainStub).join("")+[
+$("rp-keys").innerHTML=[
  ["donnie","Donnie","A pilot who flies runs for Brian."],
  ["shirley","Shirley",`Jason's neighbour in Key Lento. Features in the optional mission ${pl("Get Shirley's Rum")}.`],
  ["joey","Joey",`Mechanic at Coastal Auto Care, met in ${pl("Just a Scratch")}.`],
