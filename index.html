@@ -103,6 +103,18 @@ h3{font:400 20px/1.15 Anton,Impact,sans-serif;margin:16px 0 4px}
 .vform input,.vform select{height:44px;font:16px Lato,sans-serif;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
 @media(max-width:600px){.vform{grid-template-columns:1fr}}
 .rmv{background:none;border:0;color:var(--mag);font:700 13px Lato,sans-serif;cursor:pointer;min-height:44px;padding:0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 4px}
+.tcard{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--cyan);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:64px;font:15px/1.3 Lato,sans-serif}
+.tcard b{display:block;font:400 19px/1.1 Anton,Impact,sans-serif;letter-spacing:.01em}
+.tcard small{display:block;color:var(--mute);margin-top:3px}
+.tcard .tn{display:inline-block;margin-top:6px;font:900 11px Lato,sans-serif;letter-spacing:.06em;color:var(--mag)}
+.tcard[aria-pressed="true"]{border-color:var(--mag);border-top-color:var(--mag);background:color-mix(in srgb,var(--mag) 10%,var(--card))}
+.tbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;background:var(--night);color:#f2ebf8;border-radius:12px;padding:10px 14px;margin:12px 0;font:700 14px Lato,sans-serif}
+.tbar button{background:none;border:1px solid #ff5fae;color:#ff5fae;border-radius:20px;padding:6px 12px;font:700 13px Lato,sans-serif;cursor:pointer;min-height:36px}
+.tnone{color:var(--mute);font-size:14px;margin:6px 0}
+.telse a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}.telse a small{color:var(--mute)}
+.kicker a.clink{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+.covers a{color:var(--mag);font-weight:900;text-decoration:none}
 .grp{font:900 12px/1.2 Lato,sans-serif;letter-spacing:.1em;color:var(--cyan);margin:18px 0 6px;text-transform:uppercase}
 #peopleMain{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 14px}
 #peopleMain .shot.tall{margin-top:8px}
@@ -226,6 +238,9 @@ a.stat{text-decoration:none;color:inherit}
 <article class="entry" id="e-map"><p class="kicker">OVERVIEW</p><h2>The state of Leonida</h2><div class="tag neon">wish you were here</div>
 <div class="shot tall map" data-img="map"></div>
 <p>Six regions, one long peninsula and a lot of coastline: the neon of Vice City in the south-east, the Keys trailing off the tip, the Grassrivers wetlands in the middle, and Port Gellhorn, Ambrosia and Mount Kalaga to the north and west.</p></article>
+<h3>The five counties</h3>
+<p class="note">The tabs follow Leonida's six regions, which is how you'll travel it. Behind them are five counties, which is how the state is run: who polices it, what the road signs say and which part of real Florida it's sending up. A county line runs across the top of every region and town, and tapping it brings you back here.</p>
+<div id="counties"></div>
 <h3>The leads</h3><div id="peopleMain"></div>
 <h3>Everywhere you go</h3>
 <p class="note">Chains with branches all over the state.</p>
@@ -238,7 +253,7 @@ a.stat{text-decoration:none;color:inherit}
 <label>Name<input id="vName" maxlength="60" required placeholder="e.g. The Cheeky Mutineer"></label>
 <label>Type<select id="vType"><option value="bar">Bar</option><option value="club">Club</option><option value="eat">Eatery</option><option value="shop">Shop</option></select></label>
 <label>Region<select id="vReg"></select></label>
-<label>Where<input id="vArea" maxlength="60" placeholder="e.g. Key Lento"></label>
+<label>Where<input id="vArea" maxlength="60" list="townList" placeholder="Town, e.g. Hamlet"><datalist id="townList"></datalist></label>
 <label class="wide">One-line description<input id="vDesc" maxlength="140" placeholder="What's it like? (optional)"></label>
 <button class="btn" type="submit">Add to the guide</button>
 </form>
@@ -246,7 +261,7 @@ a.stat{text-decoration:none;color:inherit}
 </section>
 <section id="t-keys" hidden>
 <article class="entry" id="e-keys">
-<p class="kicker">REGION</p><h2>The Leonida Keys</h2><div class="tag neon">island time</div>
+<p class="kicker">REGION • MARIANA COUNTY</p><h2>The Leonida Keys</h2><div class="tag neon">island time</div>
 <div class="shot" data-img="keys"></div><p class="cap">Wish you were here: the Keys, postcard-ready.</p>
 <p class="lede">Strung off the southern tip of Leonida like a broken necklace, the Keys are where the state slows down, sobers up a little, and goes fishing. One road, a lot of water, and everybody knows everybody's business.</p>
 <h3>Getting there</h3>
@@ -288,7 +303,7 @@ a.stat{text-decoration:none;color:inherit}
 <p>He's also the man to beat with a rod in your hand: best him in a fishing challenge and there's a trophy in it.</p>
 <div class="notes" data-note="p-cal"></div>
 </article>
-<div id="rp-keys"></div><article class="entry" id="e-kenton">
+<article class="entry" id="e-kenton">
 <p class="kicker">CHAPTER 1</p><h2>Kenton</h2><div class="tag neon">finders keepers</div>
 <div class="split">
 <div><div class="shot tall" data-img="kenton"></div><p class="cap">Kenton on the Island Dreams dock, speargun at the ready.</p></div>
@@ -302,8 +317,10 @@ a.stat{text-decoration:none;color:inherit}
 <p>Every coastal town has a man who's sure the next dive is the big one, and in Key Lento it's Kenton. He sends you down with a detector and a hunch, and you come back up with something worth selling, or at least something worth a story.</p>
 <div class="box dm"><h4>Gone quiet?</h4>Kenton disappears for a while after Chapter 1. He's back once Jason's story picks up again; if he hasn't texted, try calling Brian as Jason. All seven treasure sets stay available after the story ends.</div>
 <div class="notes" data-note="kenton"></div>
-</article></div>
+</article>
+<div id="rp-keys"></div></div>
 <div class="rsec"><h3>Where to go</h3><div id="rv-keys"></div></div>
+<div class="rsec" id="rsl-keys"><h3>Landmarks</h3><div id="rl-keys"></div></div>
 <div class="rsec"><h3>Things to do</h3><article class="entry" id="e-dive">
 <p class="kicker">SIDE JOB</p><h2>Treasure diving</h2><div class="tag neon">x marks the reef</div>
 <p>Kenton's dives off the Keys are the best early earner in the game: seven treasure sets, a metal detector, and a lot of time spent upside down in clear water. Track your sets in <a href="#collectibles">Collectibles</a>.</p>
@@ -326,15 +343,17 @@ a.stat{text-decoration:none;color:inherit}
 <p class="note"><b>Best for</b> nightlife, beaches, people-watching and spending money you don't have.</p>
 <div class="notes" data-note="place0"></div>
 </article>
+<div class="rsec towns" id="rt-vicecity"></div>
 <div class="rsec" id="rsp-vicecity"><h3>People</h3><div id="rp-vicecity"></div></div>
 <div class="rsec"><h3>Where to go</h3><div id="rv-vicecity"></div></div>
+<div class="rsec" id="rsl-vicecity"><h3>Landmarks</h3><div id="rl-vicecity"></div></div>
 <div class="rsec"><h3>Things to do</h3><article class="entry sm"><div class="stub"><h3>Leaf Links Golf Challenge</h3><span class="badge">SEE <a href="#activities">ACTIVITIES</a></span></div><p style="margin:4px 0">Full-size golf on Vice Beach.</p></article><article class="entry sm"><div class="stub"><h3>Art of Leonida</h3><span class="badge">SEE <a href="#culture">CULTURE</a></span></div><p style="margin:4px 0">The street-art collections, mostly around Stockyard.</p></article></div>
 <div class="rsec" id="rsg-vicecity"><h3>Gangs</h3><div id="rg-vicecity"></div></div>
 <div class="rsec"><h3>The story here</h3><div id="rs-vicecity"></div></div>
 </section>
 <section id="t-grassrivers" hidden>
 <article class="entry" id="e-place1">
-<p class="kicker">REGION • THE SOUTHERN WETLANDS</p><h2>Grassrivers</h2><div class="tag neon">there be gators</div>
+<p class="kicker">REGION • MARIANA COUNTY</p><h2>Grassrivers</h2><div class="tag neon">there be gators</div>
 <div class="shot" data-img="place1"></div><p class="cap">Golden hour on the river of grass.</p>
 <p class="lede">South of everything and wetter than anywhere, Grassrivers is Leonida with the pavement taken away: sawgrass to the horizon, mangroves at the edges, and something with teeth just under the surface.</p>
 <h3>Getting there</h3>
@@ -346,8 +365,10 @@ a.stat{text-decoration:none;color:inherit}
 <p class="note"><b>Best for</b> wildlife, airboats, photography and getting away from absolutely everyone.</p>
 <div class="notes" data-note="place1"></div>
 </article>
+<div class="rsec towns" id="rt-grassrivers"></div>
 <div class="rsec" id="rsp-grassrivers"><h3>People</h3><div id="rp-grassrivers"></div></div>
 <div class="rsec"><h3>Where to go</h3><div id="rv-grassrivers"></div></div>
+<div class="rsec" id="rsl-grassrivers"><h3>Landmarks</h3><div id="rl-grassrivers"></div></div>
 <div class="rsec"><h3>Things to do</h3><article class="entry sm"><div class="stub"><h3>King Gator Adventure Golf</h3><span class="badge">SEE <a href="#activities">ACTIVITIES</a></span></div><p style="margin:4px 0">Mini golf with the reptiles, out at Buckskin Swamp.</p></article></div>
 <div class="rsec" id="rsg-grassrivers"><h3>Gangs</h3><div id="rg-grassrivers"></div></div>
 <div class="rsec"><h3>The story here</h3><div id="rs-grassrivers"></div></div>
@@ -366,6 +387,7 @@ a.stat{text-decoration:none;color:inherit}
 <p class="note"><b>Best for</b> cheap rooms, racing, mud and laying low.</p>
 <div class="notes" data-note="place2"></div>
 </article>
+<div class="rsec"><h3>Points of interest</h3><div id="rpoi-gellhorn"></div></div>
 <div class="rsec" id="rsp-gellhorn"><h3>People</h3><div id="rp-gellhorn"></div><article class="entry" id="e-linda">
 <p class="kicker">CHAPTER 2</p><h2>Linda</h2><div class="tag neon">no vacancy for nonsense</div>
 <div class="split">
@@ -388,6 +410,7 @@ a.stat{text-decoration:none;color:inherit}
 <div class="notes" data-note="linda"></div>
 </article></div>
 <div class="rsec"><h3>Where to go</h3><div id="rv-gellhorn"></div></div>
+<div class="rsec" id="rsl-gellhorn"><h3>Landmarks</h3><div id="rl-gellhorn"></div></div>
 <div class="rsec"><h3>Things to do</h3><article class="entry" id="e-mud">
 <p class="kicker">SUBCULTURE • THE MUDDERS</p><h2>Thrillbilly Mud Club</h2><div class="tag neon">get dirty, get paid</div>
 <div class="shot" data-img="mud"></div><p class="cap">Mud-spattered and loving it: a Thrillbilly regular salutes the camera.</p>
@@ -412,7 +435,7 @@ a.stat{text-decoration:none;color:inherit}
 </section>
 <section id="t-ambrosia" hidden>
 <article class="entry" id="e-place3">
-<p class="kicker">REGION • AMBROSIA COUNTY</p><h2>Ambrosia</h2><div class="tag neon">keeping Leonida sweet</div>
+<p class="kicker">REGION • LEONARD COUNTY</p><h2>Ambrosia</h2><div class="tag neon">keeping Leonida sweet</div>
 <div class="shot" data-img="place3"></div><p class="cap">Cane fields, smokestacks and the refinery that runs the town.</p>
 <p class="lede">In the middle of the state, on the shore of Lake Leonida, Ambrosia runs on sugar, steel and old-school values. The refinery gives the town its jobs; the bikers, by Rockstar's account, provide almost everything else.</p>
 <h3>Getting there</h3>
@@ -424,15 +447,17 @@ a.stat{text-decoration:none;color:inherit}
 <p class="note"><b>Best for</b> road trips, bikers, small-town bars and big skies.</p>
 <div class="notes" data-note="place3"></div>
 </article>
+<div class="rsec towns" id="rt-ambrosia"></div>
 <div class="rsec" id="rsp-ambrosia"><h3>People</h3><div id="rp-ambrosia"></div></div>
 <div class="rsec"><h3>Where to go</h3><div id="rv-ambrosia"></div></div>
+<div class="rsec" id="rsl-ambrosia"><h3>Landmarks</h3><div id="rl-ambrosia"></div></div>
 
 <div class="rsec" id="rsg-ambrosia"><h3>Gangs</h3><div id="rg-ambrosia"></div></div>
 <div class="rsec"><h3>The story here</h3><div id="rs-ambrosia"></div></div>
 </section>
 <section id="t-kalaga" hidden>
 <article class="entry" id="e-place4">
-<p class="kicker">REGION • THE NORTHERN BORDER</p><h2>Mount Kalaga</h2><div class="tag neon">wild, wild country</div>
+<p class="kicker">REGION • LUMMOX COUNTY</p><h2>Mount Kalaga</h2><div class="tag neon">wild, wild country</div>
 <div class="shot" data-img="place4"></div><p class="cap">Pine forest and canyon country on the state line.</p>
 <p class="lede">Up on the northern border with Gloriana, Leonida finally gets some altitude. Mount Kalaga is the state's great outdoors: forest, rivers, canyons, and a backwoods population Rockstar describes as hillbilly mystics and paranoid radicals.</p>
 <h3>Getting there</h3>
@@ -446,6 +471,7 @@ a.stat{text-decoration:none;color:inherit}
 </article>
 <div class="rsec" id="rsp-kalaga"><h3>People</h3><div id="rp-kalaga"></div></div>
 <div class="rsec"><h3>Where to go</h3><div id="rv-kalaga"></div></div>
+<div class="rsec" id="rsl-kalaga"><h3>Landmarks</h3><div id="rl-kalaga"></div></div>
 <div class="rsec"><h3>Things to do</h3><article class="entry sm"><div class="stub"><h3>Hunting</h3><span class="badge">SEE <a href="#activities">ACTIVITIES</a></span></div><p style="margin:4px 0">Mount Kalaga National Park is the home of Leonida's hunting.</p></article></div>
 <div class="rsec" id="rsg-kalaga"><h3>Gangs</h3><div id="rg-kalaga"></div></div>
 <div class="rsec"><h3>The story here</h3><div id="rs-kalaga"></div></div>
@@ -542,6 +568,10 @@ a.stat{text-decoration:none;color:inherit}
 <p class="note">For 100% you need any 300 of the 397 stunts, mixed however you like across the four types.</p>
 <div id="stuntTotal"></div>
 <div id="stuntGroups"></div>
+<h3>Gang operations</h3>
+<p class="note">Rob all 39 for 100%, or one from each of the nine groups for the Pest Control trophy. The gang ones are ticked on each gang's card in its region tab. Cleared operations restock after a while, so you can hit them again.</p>
+<div id="opTotal" class="box dm"></div>
+<div id="critOps"></div>
 <h3>Progress database</h3>
 <div id="dbase"></div>
 <h3>Just for fun</h3>
@@ -790,14 +820,12 @@ function refreshRow(k){const def=ALL.find(r=>r[0]===k),el=document.querySelector
 const DEF={map:["images/map.jpg","50% 45%","Map of Leonida"],mud:["images/mud.jpg","50% 30%","Mud-covered regulars at the Thrillbilly Mud Club"],"g-fcmc":["images/g-fcmc.jpg","50% 60%","Final Chapter MC riding through town"],"g-m7":["images/g-m7.jpg","50% 30%","M7 members"],keys:["images/keys.jpg","50% 50%","Leonida Keys postcard"],linda:["images/linda.jpg","40% 0","Linda outside the Starlet Motel"],golf:["images/golf.jpg","50% 35%","King Gator Adventure Golf"],flash:["images/flash-sq.jpg","50% 50%","Flash FM logo"],kenton:["images/kenton.jpg","50% 30%","Kenton with a speargun on the Island Dreams dock"],"p-donnie":["images/donnie.jpg","50% 25%","Donnie in a Snappy Hour T-shirt"],"p-shirley":["images/shirley.jpg","50% 35%","Shirley in a sun hat, holding her dog"]};
 ["Vice City","Grassrivers","Port Gellhorn","Ambrosia","Mount Kalaga National Park"].forEach((n,i)=>DEF["place"+i]=[`images/place${i}.jpg`,"50% 50%",`${n} postcard`]);
 [["jason","Jason Duval"],["lucia","Lucia Caminos"],["cal","Cal Hampton"],["boobie","Boobie Ike"],["drequan","Dre'Quan Priest"],["dimez","Real Dimez"],["raul","Raul Bautista"],["brian","Brian Heder"]].forEach(([k,n])=>DEF["p-"+k]=[`images/p-${k}.jpg`,"50% 0",`${n} artwork`]);
-DEF["p-jason"]=["images/jason.webp","50% 20%","Jason Duval artwork"];DEF["p-lucia"]=["images/lucia.webp","50% 25%","Lucia Caminos artwork"];
+DEF["p-jason"]=["images/jason.webp","50% 20%","Jason Duval artwork"];DEF["p-lucia"]=["images/lucia.webp","50% 25%","Lucia Caminos artwork"];DEF["p-arnold"]=["images/arnold.jpg","48% 30%","Arnold in aviators"];DEF["p-joey"]=["images/joey.webp","52% 30%","Joey outside the garage"];DEF["p-lori"]=["images/lori.webp","62% 25%","Lori with a drink in hand"];
 /* ---------- placeholders ---------- */
 const stub=(key,name,line,badge,tall,extra)=>{const shot=`<div class="shot${tall?" tall":""}" data-img="${key}"></div>`,has=!!DEF[key];
  return `<article class="entry sm${has?" pic":""}"><div class="stub"><h3>${esc(name)}</h3><span class="badge">${badge}</span></div>${line?`<p style="margin:4px 0">${line}</p>`:""}${extra||""}${has?shot:""}<details class="more"><summary>${has?"Add notes":"Add a photo and notes"}</summary>${has?"":shot}<div class="notes" data-note="${key}"></div></details></article>`};
 const pl=t=>`<span class="pl">${t}</span>`,NW="NOT WRITTEN UP YET";
 const MAIN=[["jason","Jason Duval","Protagonist"],["lucia","Lucia Caminos","Protagonist"],["cal","Cal Hampton",""],["boobie","Boobie Ike",""],["drequan","Dre'Quan Priest",""],["dimez","Real Dimez",""],["raul","Raul Bautista",""],["brian","Brian Heder",""]];
-$("peopleMain").innerHTML=MAIN.slice(0,2).map(([k,n,r])=>stub("p-"+k,n,r?`<span class="pl">${r}</span>`:"","NOT WRITTEN UP YET",true)).join("");
-const mainStub=k=>{const m=MAIN.find(x=>x[0]===k);return stub("p-"+k,m[1],"","NOT WRITTEN UP YET",true)};
 $("subcults").innerHTML=[
  ["s-wellness","The wellness cult","Leonida's spiritual seekers. Placeholder for your own notes: who they are, where they meet, and what they're really selling."],
  ["s-cryptid","Cryptid hunters","The swamp has its own Bigfoot, the Skunk Ape, and Kirk has made finding it his life's work. His Strangers and Freaks strand sends you out looking."],
@@ -808,25 +836,19 @@ $("subcults").innerHTML=[
 $("artists").innerHTML=stub("a-ahol","AHOL","Miami's own Ahol Sniffs Glue, a fixture of the Wynwood scene whose sleepy, droopy-eyed motifs turn up all over the city. His pieces are the big collection.","IN THE GAME",false,`<div id="ahRow"></div>`)
  +stub("a-1010","1010","Hamburg-based muralist known for colourful, layered shapes that seem to open up holes in the wall. Five murals to find.","IN THE GAME",false,`<div id="tenRow"></div>`);
 const GANGS=[["g-king", "grassrivers", "Kingfishers", "<span class=\"pl\">Swamp smugglers</span>. Born and bred in the Grassrivers and rarely seen anywhere else. They know the waterways better than anyone, and use them to run contraband in from the coast.", "<div class=\"strip\"><div><b>TURF</b>Grassrivers</div><div><b>OPERATIONS</b>3</div><div><b>KNOWN MEMBERS</b>None named yet</div><div><b>APPEARS IN</b>Gone Fishing (Ch 1), Gear Up (Ch 1), Hey Arnold (Ch 1), Clean Up After Donnie (Ch 1), Swamped (Ch 1)</div></div>"], ["g-lpn", "grassrivers", "La Polilla Negra", "<span class=\"pl\">Cartel</span>. Colombia's biggest and most feared cartel, built on ex-paramilitaries, and the only foreign cartel with its own bases in Leonida.", "<div class=\"strip\"><div><b>TURF</b>Watson Bay and the north-west edge of the Grassrivers</div><div><b>OPERATIONS</b>2</div><div><b>KNOWN MEMBERS</b>None named yet</div><div><b>APPEARS IN</b>The Cartel Heist (Ch 3)</div></div>"], ["g-kolt", "gellhorn", "Kolt & Associates", "<span class=\"pl\">Small-town racket</span>. A Port Gellhorn crew who keep the town's pill trade ticking over from bowling alleys, warehouses and run-down motels.", "<div class=\"strip\"><div><b>TURF</b>Port Gellhorn</div><div><b>OPERATIONS</b>5</div><div><b>KNOWN MEMBERS</b>Declan, Doctor Bill's pill contact</div><div><b>APPEARS IN</b>Slam Dunk (Ch 2)</div></div>"], ["g-fcmc", "ambrosia", "Final Chapter MC", "<span class=\"pl\">Outlaw biker club</span>. Leonida's biker gang, rooted in Ambrosia, where the sugar refinery is the main employer and the club, by Rockstar's account, supplies most of everything else. Colours: black.", "<div class=\"strip\"><div><b>TURF</b>Around Ambrosia</div><div><b>OPERATIONS</b>4</div><div><b>KNOWN MEMBERS</b>None named yet</div><div><b>APPEARS IN</b>Clear Skies (Ch 1), Collect Chemicals for Kyle (Ch 2, Strangers &amp; Freaks)</div></div>"], ["g-m7", "vicecity", "M7 (Marabunta Grande)", "<span class=\"pl\">Street gang</span>. A Salvadoran-rooted gang carried over from GTA V.", "<div class=\"strip\"><div><b>TURF</b>Hamlet, plus one spot up north</div><div><b>OPERATIONS</b>2</div><div><b>KNOWN MEMBERS</b>None named yet</div><div><b>APPEARS IN</b>Mami Knows Best (Ch 3), South Leonida Real Estate (Ch 3)</div></div>"], ["g-san", "vicecity", "San4San", "<span class=\"pl\">Street gang</span>. A long-established Haitian gang woven into the community of La Perle, with a hand in both Vice City's music scene and its drug trade.", "<div class=\"strip\"><div><b>TURF</b>La Perle and northern Vice City</div><div><b>OPERATIONS</b>5</div><div><b>KNOWN MEMBERS</b>Raymond</div><div><b>APPEARS IN</b>None confirmed yet</div></div>"], ["g-ptt", "vicecity", "PTT Youngin$", "<span class=\"pl\">Street gang</span>. Southside's loudest crew, easy to spot in neon blue, pink and green. Ultimate Edition owners get an extra raid on their compound.", "<div class=\"strip\"><div><b>TURF</b>Southside, Vice City</div><div><b>OPERATIONS</b>2</div><div><b>KNOWN MEMBERS</b>None named yet</div><div><b>APPEARS IN</b>No story missions yet. The Ultimate Edition compound raid opens after Boobie Time (Ch 3)</div></div>"], ["g-guardia", "vicecity", "The Guardia Brothers", "<span class=\"pl\">Vice City crew</span>. A crew based in Little Cuba, Vice City's Cuban quarter.", "<div class=\"strip\"><div><b>TURF</b>Little Cuba</div><div><b>OPERATIONS</b>3</div><div><b>KNOWN MEMBERS</b>One of the brothers, unnamed</div><div><b>APPEARS IN</b>Brother to Brother (Ch 3, Yago's Strangers &amp; Freaks strand)</div></div>"]];
-REGIONS.forEach(([r])=>{const el=$("rg-"+r);if(el)el.innerHTML=GANGS.filter(g=>g[1]===r).map(([k,_,n,l,x])=>stub(k,n,l,NW,false,x)).join("")});
-$("rp-keys").innerHTML=[
- ["donnie","Donnie","A pilot who flies runs for Brian."],
- ["shirley","Shirley",`Jason's neighbour in Key Lento. Features in the optional mission ${pl("Get Shirley's Rum")}.`],
- ["joey","Joey",`Mechanic at Coastal Auto Care, met in ${pl("Just a Scratch")}.`],
- ["arnold","Arnold",`Brian's long-time broker: the Arnold of ${pl("Hey Arnold!")}.`],
- ["andy","Andy","A contact Lucia can call, and the giver of a run of Strangers and Freaks missions."],
- ["lori","Lori Heder","Brian's third wife, who works at the boat yard."],
- ["mandy","Mandy","Brian's tenant in the Keys."]
-].map(([k,n,l])=>stub("p-"+k,n,l,NW)).join("");
-$("rp-vicecity").innerHTML=["boobie","drequan","dimez","raul"].map(mainStub).join("");
-$("rp-grassrivers").innerHTML=stub("p-kirk","Kirk",`Leonida's most devoted Skunk Ape hunter. Read one of his flyers, give him a call and he'll send you into the swamp after dark: his ${pl("Strangers & Freaks")} strand starts in Chapter 1.`,NW);
-$("rp-gellhorn").innerHTML=[
- ["wyman","Wyman",`A mechanic with a salvage business, met at the motel in ${pl("Coffee Break")}. The man behind the Wyman's cars collectible.`],
- ["billy","Billy",`Runs the dirt races at the <a href="#culture">Thrillbilly Mud Club</a>.`],
- ["moses","Moses",`Port Gellhorn mechanic with a garage of his own, met in ${pl("Moses")}.`],
- ["vicki","Vicki","A Starlet Motel resident, and the one who points Lucia towards Moses."],
- ["dunk","Dunk",`Small-time dealer living in a Port Gellhorn trailer, who calls Lucia in ${pl("Painkiller Supplier")}.`]
-].map(([k,n,l])=>stub("p-"+k,n,l,NW)).join("");
+const OPS={"g-kolt": [["Kingpin Bowling", ""], ["June Warehouse", ""], ["La Cascara Motel", ""], ["Brooks Boatworks", ""], ["Stash House", ""]], "g-king": [["Fishing Shacks", "Wetman Bay"], ["Sunrise RV Park", ""], ["Manatee Motel", ""]], "g-m7": [["M7 Compound", "Hamlet"], ["Weed Grow", "Far north, near the mountain"]], "g-lpn": [["Palmer Fishing Warehouse", ""], ["Watson Bay Safehouse", ""]], "g-fcmc": [["Farm Fix Meth Lab", "Rural Farm Fix facility"], ["Biker Hideout", ""], ["Hog Stars Garage", ""], ["Irons Building Supply", ""]], "g-san": [["Sound4Sound Studio", ""], ["La Perle Trap House", ""], ["Illegal Sneaker Trade", ""], ["JanJak's Garage", ""], ["Parlor Apartments", ""]], "g-ptt": [["Southside Trap House", ""], ["Kamar Devon Community Center", ""], ["Illegal Goods Store", "Ultimate Edition only, not needed for 100%"]], "g-guardia": [["Saber Shipping Yard", ""], ["Casa Guardia", ""], ["Saber Shipping Facility", ""]]},CRIM=[["Exotic Animals Front", "A Key Lento liquor store"], ["Mill Station Radar Base", ""], ["Industrial Weed Grow", ""], ["Slator Towing Inc", ""], ["Leonida Carrier Warehouse", ""], ["Cigar Import Front", ""], ["Chatfield Storage & Logistics", ""], ["Ocean Beach Lab", ""], ["Vespucci Mansion", ""], ["Gas Station Meth Front", ""], ["Walker Farm", ""], ["Backroom Weed Front", ""], ["Carter Mining Boathouse", ""]];
+
+const POI={"gellhorn": [["poi-radar", "Wild Hog Point Radar Base", "WAiNK LANDMARK", "An old radar station on the hill near the tip of Wild Hog Point, looking out over Borrachero Sound. Wild boar roam the slopes around it.", [["WHERE", "Wild Hog Point, west of town"], ["WAiNK", "Scan it for your 100 landmarks"]]], ["poi-funfair", "Gellhorn Fun Fair", "WAiNK LANDMARK", "What's left of the town's holiday heyday: an old funfair that's seen better summers. The big Ferris wheel is the bit to scan.", [["WHERE", "Port Gellhorn"], ["WAiNK", "Scan the Ferris wheel"]]], ["poi-monument", "Monument of Leonida", "WAiNK SCULPTURE", "The state's own monument, standing by the roadside near a gas station in Port Gellhorn. It's one of the WAiNK sculptures, so give it a scan while you fill up.", [["WHERE", "Near a Port Gellhorn gas station"], ["WAiNK", "Sculpture scan"]]], ["poi-raceway", "Gellhorn International Raceway", "LANDMARK", "A full-size motor racing circuit on the edge of town, the region's home of four-wheeled noise.", [["WHERE", "Edge of Port Gellhorn"], ["REAL-LIFE NOD", "Possibly Sebring International Raceway"]]], ["poi-airfield", "Wild Hog Airfield", "LANDMARK", "A small private airfield taking up most of Wild Hog Point: one paved runway, two hangars, a control tower and a helipad halfway along. Look for the roadside sign.", [["WHERE", "Wild Hog Point"]]], ["poi-starlet", "Starlet Motel", "LANDMARK", "Low-rise motel with a fenced pool and a tall arrow sign out front. You'll get to know it, and its manager, very well.", [["WHERE", "Port Gellhorn"], ["SEE", "Linda, above"]]], ["poi-minimall", "Crossroad Park Minimall", "LANDMARK", "The town's strip mall, half full of shops and half full of shutters.", [["WHERE", "The commercial strip"]]], ["poi-bocamar", "Bocamar Bridge", "LANDMARK", "The bridge linking the mainland to the bayside.", [["WHERE", "Port Gellhorn"]]], ["poi-seaport", "Port Gellhorn seaport", "LANDMARK", "The working docks that give the town its name, still busy even if the rest of the place isn't.", [["WHERE", "The coast"]]]]};
+Object.keys(POI).forEach(r=>{const el=$("rpoi-"+r);if(el)el.innerHTML=POI[r].map(([k,n,b,l,f])=>stub(k,n,esc(l),b,false,`<div class="strip">${f.map(([a,v])=>`<div><b>${esc(a)}</b>${esc(v)}</div>`).join("")}</div>`)).join("")});
+const PEOPLE={"leads": [["jason", "Jason Duval", "THE LEADS", "grifter's kid", [["WHO", "Ex-Army, now working for drug runners in the Keys"], ["WHERE", "The Leonida Keys, to begin with"], ["PLAYABLE", "Yes"], ["GOOD FOR", "A plan, and a backup plan"]], "Jason grew up around grifters and crooks. A stint in the Army was meant to straighten him out, but he ended up in the Keys doing what he knows best: working for the local drug runners.", "Jason, already halfway through a bad idea."], ["lucia", "Lucia Caminos", "THE LEADS", "fighter", [["WHO", "Taught to fight before she could walk"], ["WHERE", "Fresh out of Leonida Penitentiary"], ["PLAYABLE", "Yes"], ["GOOD FOR", "Finishing what someone else started"]], "Lucia's father taught her to fight as soon as she could walk, and life has been coming at her swinging ever since. Fighting for her family is what landed her in Leonida Penitentiary.", "Lucia, sizing up the room."]], "keys": [["donnie", "Donnie", "CHAPTER 1", "flight risk", [["JOB", "Pilot, flying runs for Brian"], ["WHERE", "The Leonida Keys"], ["FIRST MET", "Chapter 1, as Jason"], ["APPEARS IN", "Clean Up After Donnie, Don Gone (Ch 1)"], ["MISSABLE", "His .38 revolver and aviator shades, before Tourist Trap"]], "Brian's pilot, with a taste for loud shirts and a talent for leaving messes behind for other people to tidy up.", "Donnie, nose taped, smile intact."], ["shirley", "Shirley", "CHAPTER 1", "neighbourhood watch", [["WHO", "Jason's neighbour"], ["WHERE", "Key Lento"], ["FIRST MET", "Chapter 1, as Jason"], ["APPEARS IN", "Get Shirley's Rum, Steal the Scooter (optional, Ch 1)"], ["MISSABLE", "Both jobs vanish after Tourist Trap"], ["COMPANY", "One small, very pampered dog"]], "Every street in the Keys has a Shirley: sun hat, cigarette, a dog under one arm and an opinion about everybody. She'll put a little work Jason's way if he's neighbourly.", "Shirley, holding court on the front step."], ["joey", "Joey", "CHAPTER 1", "under the hood", [["JOB", "Mechanic, Coastal Auto Care"], ["WHERE", "The Leonida Keys"], ["FIRST MET", "Just a Scratch (Ch 1)"]], "The Keys' go-to mechanic, who knows exactly how much a scratch should cost to fix and how much it will.", ""], ["arnold", "Arnold", "CHAPTER 1", "the middleman", [["JOB", "Brian's long-time broker"], ["WHERE", "The Leonida Keys"], ["FIRST MET", "Chapter 1, as Jason"], ["APPEARS IN", "Hey Arnold! (Ch 1)"]], "Brian's broker of many years: the man who turns what comes in on the boats into money.", ""], ["andy", "Andy", "CHAPTER 1", "phone a friend", [["WHO", "A contact Lucia can call"], ["WHERE", "The Leonida Keys"], ["OFFERS", "A Strangers & Freaks strand (Lucia only, from Ch 3)"], ["MISSABLE", "Andy's jacket, before Tourist Trap"]], "A friendly face from the Keys who later turns out to have a whole run of odd jobs for Lucia.", ""], ["lori", "Lori Heder", "CHAPTER 1", "wife number three", [["WHO", "Brian's third wife"], ["JOB", "Works at the boat yard"], ["WHERE", "The Leonida Keys"]], "Brian's wife, and the one who actually keeps the boat yard ticking over.", ""], ["mandy", "Mandy", "CHAPTER 1", "tenant", [["WHO", "One of Brian's tenants"], ["WHERE", "The Leonida Keys"]], "Rents from Brian, which in the Keys makes her practically family.", ""]], "gellhorn": [["wyman", "Wyman", "CHAPTER 2", "salvage king", [["JOB", "Mechanic with a salvage business"], ["WHERE", "Port Gellhorn"], ["FIRST MET", "Coffee Break (Ch 2), at the motel"], ["OFFERS", "Wyman's cars collectible, and a tip about the mud club"]], "A mechanic who'll buy, fix or strip just about anything with an engine, and the man who points you towards Billy's dirt races.", ""], ["billy", "Billy", "CHAPTER 2", "king of the mud", [["JOB", "Runs the Thrillbilly Mud Club races"], ["WHERE", "Route 32, Kelly County"], ["FIRST MET", "After Coffee Break (Ch 2)"], ["OFFERS", "A five-job Strangers & Freaks strand, starting with Thrillbillies"]], "Billy runs the dirt races out at the <span class=\"pl\">Thrillbilly Mud Club</span> and is always after riders who don't mind getting filthy.", ""], ["moses", "Moses", "CHAPTER 2", "grease monkey", [["JOB", "Mechanic with his own garage"], ["WHERE", "Port Gellhorn"], ["FIRST MET", "Moses (Ch 2)"], ["OFFERS", "Steal Vehicles for Moses (Strangers & Freaks)"]], "A Port Gellhorn mechanic who always needs more cars than walk in through the door.", ""], ["vicki", "Vicki", "CHAPTER 2", "long-term guest", [["WHO", "Starlet Motel resident"], ["WHERE", "Port Gellhorn"], ["FIRST MET", "Chapter 2, as Lucia"]], "A Starlet Motel regular who knows everyone worth knowing in town, and the one who points Lucia towards Moses.", ""], ["dunk", "Dunk", "CHAPTER 2", "trailer trade", [["JOB", "Small-time dealer"], ["WHERE", "A Port Gellhorn trailer"], ["FIRST MET", "Painkiller Supplier (Ch 2)"], ["OFFERS", "Dunk's Robbery Tips (Strangers & Freaks, Ch 3)"]], "Deals out of a trailer, calls Lucia when he needs a hand, and later has a few robbery tips to share.", ""]], "vicecity": [["boobie", "Boobie Ike", "CHAPTER 3", "local legend", [["JOB", "Strip club, studio, real estate and more"], ["WHERE", "Vice City"], ["FIRST MET", "Chapter 3"], ["GOOD FOR", "Knowing a guy"]], "A Vice City legend who turned a hard start into a property portfolio, a strip club and a record label. He likes to say he's learned from his mistakes.", ""], ["drequan", "Dre'Quan Priest", "CHAPTER 3", "label boss", [["JOB", "Runs Only Raw Records with Boobie"], ["WHERE", "Vice City"], ["FIRST MET", "Chapter 3"]], "Swapped dealing for the music business and is determined to make Only Raw Records the label Vice City talks about.", ""], ["dimez", "Real Dimez", "CHAPTER 3", "viral", [["WHO", "Rap duo, Bae-Luxe and Roxy"], ["LABEL", "Only Raw Records"], ["WHERE", "Vice City"]], "Two old friends who went viral and are now trying to turn a moment into a career, one track at a time.", ""], ["raul", "Raul Bautista", "CHAPTER 3", "the professional", [["JOB", "Veteran bank robber"], ["WHERE", "Vice City"], ["FIRST MET", "Chapter 3"], ["APPEARS IN", "Raul's Next Job (Ch 3)"]], "A confident, seasoned heist man who's always looking for talent, and always looking for the next score.", ""]], "grassrivers": [["kirk", "Kirk", "CHAPTER 1", "true believer", [["WHO", "Leonida's most devoted Skunk Ape hunter"], ["WHERE", "The Grassrivers swamp"], ["FIRST MET", "Read one of his flyers and call him (Ch 1)"], ["OFFERS", "A Strangers & Freaks strand that counts for the trophy"]], "Kirk knows the Skunk Ape is out there, and he'd like some help proving it. Read one of his flyers, give him a call and he'll send you into the swamp after dark.", ""]]};
+const person=([k,n,kick,tag,facts,text,cap],i)=>`<article class="entry" id="e-${k}"><p class="kicker">${kick}</p><h2>${esc(n)}</h2><div class="tag neon">${esc(tag)}</div>
+<div class="split"><div><div class="shot tall" data-img="p-${k}"></div>${cap?`<p class="cap">${esc(cap)}</p>`:""}</div>
+<div class="facts${i%2?" cy":""}"><h4>Fact file</h4><dl>${facts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div></div>
+<p>${text}</p><div class="notes" data-note="p-${k}"></div></article>`;
+$("peopleMain").innerHTML=PEOPLE.leads.map(person).join("");
+["keys","gellhorn","vicecity","grassrivers"].forEach(r=>$("rp-"+r).innerHTML=PEOPLE[r].map(person).join(""));
+
+
 
 
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,24);
@@ -838,7 +860,149 @@ $("mgList").innerHTML=checklist("mg","Mini golf courses played",[["King Gator Ad
 const CHAL=[["Combat", [["Speed Kills", "3 kills within 30 seconds"], ["Melee Combat", "5 melee kills or knockouts in a row without dying"], ["Explosive Combat", "Hit 3 enemies with one explosive"], ["Headshots", "4 headshot kills in one Combat Focus"], ["Drive-Bys", "5 drive-by kills in a minute, without leaving the vehicle"], ["Stealth Sniping", "Snipe 7 unaware enemies without dying or being arrested"], ["Incendiary", "Hit 5 enemies with fire within 15 seconds"], ["Revolver Headshots", "6 revolver headshots without reloading or switching"], ["Long-Range Sniping", "3 scoped kills in 10 seconds from 300 feet or more"], ["High Explosive", "Hit 8 enemies with explosives in 20 seconds, taking no damage"]]], ["Criminal", [["Mugging", "Rob 5 pedestrians"], ["Stick Ups", "Rob 3 stores in one day without dying or being arrested"], ["Carjacking", "Take 3 stolen vehicles to a Pay 'n' Spray in one day"], ["Mugging Spree", "Take $500 from pedestrians in one day"], ["Cop Car Theft", "Stay wanted for 5 minutes in a stolen police car"], ["Cop Weapon Theft", "Take a weapon from the trunks of 5 police cars"], ["Stick Up Spree", "Rob 2 stores in each of 5 counties within 20 minutes"], ["Cop Tow", "Tow an occupied police car for 1 mile without stopping"], ["Carjacking Spree", "Register or respray stolen cars from 10 makers in 30 minutes"], ["Carjacking Pro", "Make $100,000 selling stolen vehicles in one day"]]], ["Exploration", [["WAiNK Locations", "Scan 4 landmarks, curiosities or sculptures"], ["Skyscrapers", "Reach the top of Vice-Dale's 5 tallest skyscrapers"], ["Collectible Cards", "Find 3 cards in each of 5 counties"], ["Encyclopedia", "Discover 100 animals, vehicles and weapons in total"], ["Underwater Discoveries", "Explore 25 unusual sights on the ocean floor"], ["Rail Tour", "Ride a train for 1 mile in every county in one day"], ["Underwater Treasures", "Find 85 underwater treasures"], ["Black Hole Wrecks", "Find all 11 ocean black hole wrecks"], ["Road Trip", "Visit every city and town in Leonida in one day"], ["Helipad Flyovers", "Fly at 100 feet or lower over all 41 helipads in 10 minutes"]]], ["Fitness", [["Gym Member", "Join any gym"], ["Foot Travel", "Cover 5 miles on foot in one day"], ["Pro Cyclist", "Cycle 15 miles in one day"], ["Pro Swimmer", "Swim 3 miles in one day"], ["Balanced Workout", "Use every type of gym equipment in one day"], ["Strength Regime", "Keep Strength at level 4 with both characters for 5 days"], ["Cardio Regime", "Keep Cardio at level 4 with both characters for 5 days"], ["Waning Sands Run", "The Tip pier gate to Waning Sands in under 13 minutes"], ["Tequesta Swim", "Tequesta Retreat to Starfish Island in under 15 minutes"], ["Southwind Cycle", "Williams Guest House to Chicky's in under 22 minutes"]]], ["Shopping", [["Vehicle Modder", "Make 5 modifications at a mod shop"], ["Grocery Shopper", "Spend over $250 at convenience or liquor stores in one day"], ["Well Armed", "Buy 3 sidearms and 3 longarms at Ammu-Nation"], ["Well Groomed", "Spend over $1,000 at barbers and salons"], ["Stylishly Armed", "Buy cosmetic upgrades for 5 sidearms and 5 longarms"], ["Well Dressed", "Spend over $5,000 on clothes"], ["Custom Ride", "Spend over $20,000 in one mod shop visit"], ["Heavily Armed", "Spend over $50,000 at Ammu-Nation"], ["Serious Modder", "Spend over $125,000 at mod shops"], ["Nest Egg", "Have $1,500,000 in your BuckMe checking account"]]], ["Sports", [["Basketball Rookie", "Score at 3 different hoops in one day"], ["Basketball Streak", "10 shots in a row within 2 minutes"], ["Basketball Tour", "Score a shot in every county"], ["Basketball Pro", "Score at all 100 hoops"], ["Golf Rookie", "18 holes in under 30 minutes, 3 under par or better"], ["Golf Pro", "18 holes on both courses in one day, par or better"], ["Double Hole in One", "Two holes-in-one in a row in one game"], ["Pool Streak", "Win pool at 3 places in one day without losing or quitting"], ["Triple Bank", "Bank the cue ball off 3 rails before potting"], ["8-Ball Break", "Win by sinking the 8-ball on the break"]]], ["Survival", [["Alligator Kills", "Kill 3 wild alligators"], ["Big Fish", "Catch a fish of 20 lb or more"], ["Marksman", "Earn a medal at both shooting ranges in one day"], ["Catch of the Day", "Catch 3 fish with each lure type in one day"], ["Zoologist", "Study 20 animal species"], ["Angler", "Catch 4 fish species within 6 minutes"], ["Pro Marksman", "Gold in the Master challenge for 3 range events in a row"], ["Hunting Spree", "Kill a boar, rattlesnake and panther in 15 minutes, unharmed"], ["Pro Angler", "Catch every fish species"], ["Legendary Hunter", "Kill all 8 unique animals"]]], ["Vehicle", [["Vehicle Discovery", "Examine or discover 6 vehicles"], ["Wheelie", "Wheelie for 0.25 miles"], ["Winning Streak", "Win 3 races: one each in a muscle car, sports car and supercar"], ["Throttled", "Stay above 100 mph for a sustained stretch"], ["Drawbridge Jump", "Jump 100 feet off a drawbridge 3 times without leaving the vehicle"], ["Top Speed", "Reach 175 mph in a car, truck or motorbike"], ["Train Landing", "Land a plane on a moving train without wrecking it"], ["Oceanarium Jump", "Parachute from half a mile up into the Oceanarium tank and survive"], ["Rally Winner", "Win 3 races in a row at three tracks in one day"], ["Train Jump", "Jump a motorbike 75+ feet onto a moving train, twice in 20 minutes"]]]],TR=[["Collectibles and exploration", 0, [["A Long Road", "Gold · Reach 100% completion"], ["Don't Touch My Deck", "Silver · Complete 3 card sets"], ["You WAiNKer!", "Silver · Spray graffiti at 100 locations"], ["One Last Thing", "Bronze · Complete 50 challenges"], ["Whip it Good", "Bronze · Discover 100 vehicles"], ["The Goodtime State", "Bronze · Explore all of Leonida"], ["In The Beginning", "Bronze · Enjoy a cocktail with an ocean-beach view"]]], ["Activities", 0, [["Cunning Stunts", "Silver · Complete 250 stunts"], ["The Shootist", "Silver · Gold in every Shooting Range challenge"], ["Master of None", "Bronze · Try every type of activity once"], ["Top Fun", "Bronze · Win a drone race at every location"], ["Earn Cash, Not Kudos", "Bronze · Win 20 different races"], ["Baited My Tackle", "Bronze · Beat Cal in a fishing challenge"], ["Stick Fiddler", "Bronze · Complete an arcade game"], ["Positive Mental Attitude", "Bronze · Meditate at every spot in Leonida"], ["Let's Go Bowling", "Bronze · A bowling follow-through at Kolt & Associates"]]], ["Robberies and crime", 0, [["Maximum Withdrawal", "Silver · Rob 5 bank vaults and escape"], ["Hot Together", "Bronze · Lose a 4-star wanted level with your partner"], ["Retail Therapy", "Bronze · Rob 3 shops in a row with your partner, keeping your wanted level"], ["Sneakthief", "Bronze · Rob a jewellery store undetected"], ["A Classic Blitz Play", "Bronze · Rob an armoured truck and escape"], ["Pest Control", "Bronze · Rob an operation belonging to each gang"], ["Capital Offense", "Bronze · Smash out of a vehicle showroom"], ["Dime on the Dollar", "Bronze · Launder $250,000 in marked bills"]]], ["Money and property", 0, [["Treat Yo Self", "Bronze · Spend $100,000 across all shops"], ["Little Boxes", "Bronze · Buy every garage property"], ["On the Spot", "Bronze · Register 10 vehicles in the Scooter Bros app"]]], ["Strangers and side characters", 0, [["Strangers & Freaks", "Silver · Complete 8 stranger strands"], ["Road to Rehabilitation", "Bronze · Finish Andy's last mission"], ["This Was No Boat Accident", "Bronze · Finish Kenton's last mission"], ["The Lone Rider", "Bronze · Finish Billy's last mission"], ["Supply & Demand", "Bronze · Finish Randy's last mission"], ["Spin On This!", "Bronze · Finish Tyrone's last mission"], ["Fair Game", "Bronze · Hunt a unique animal for Bret"]]], ["Combat and secrets", 1, [["Gunslinger", "Bronze · Take down 5 enemies with one use of Combat Focus"], ["Ten Pin", "Bronze · Bowl over enemies with a melee drive-by"], ["Catch Me If You Can", "Bronze · Make an unscheduled departure at VCIA"], ["Actions Speak Louder Than Words", "Bronze · Make choices with consequences"], ["Challenging Tank", "Bronze · Hidden; trigger not confirmed yet"], ["Personal Best", "Bronze · Hidden; trigger not confirmed yet"], ["Bad Luck, I Guess", "Bronze · Hidden; trigger not confirmed yet"], ["The Truth Is Out There", "Bronze · Hidden; tied to a secret strand"]]], ["Story", 1, [["Just Like Paradise", "Bronze · Finish Gone Fishing"], ["Paradise Lost", "Bronze · Finish Chapter 1"], ["Tits Ass Drug Money", "Bronze · Finish Chapter 2"], ["Vice City, Baby!", "Bronze · Finish Chapter 3"], ["Top of the World, Ma", "Bronze · Finish Chapter 4"], ["Trust", "Bronze · Finish Breakfast Run"], ["Break the Bank", "Bronze · Finish The Cartel Heist"], ["Family Matters", "Bronze · Finish Child's Play"], ["DWNFALL", "Bronze · Finish Headliners"], ["Hi-Jacked", "Bronze · Finish VCIA Takedown"], ["Snow Storm", "Bronze · A Chapter 5 mission"], ["You Gotta Know When to Get Off", "Gold · Finish the final mission"]]]];
 $("cxList").innerHTML=CHAL.map(([c,items],i)=>checklist("cx"+i,c,items)).join("");
 $("trList").innerHTML=`<div class="clw"><div class="clh"><b>Platinum</b></div><div class="cl"><label><input type="checkbox" data-flag="tr-platinum"><span>Vice Got a Price! <small>Platinum · Unlock every other trophy</small></span></label></div></div>`+TR.map(([g,sp,items],i)=>checklist("tr"+i,g,items,"",sp?`Show the ${g.toLowerCase()} trophies (spoilers)`:"")).join("");
-function totals(){const c=Object.keys(S.f).filter(k=>/^cx\d-/.test(k)).length,t=Object.keys(S.f).filter(k=>/^tr(\d-|-platinum)/.test(k)).length;
+REGIONS.forEach(([r])=>{const el=$("rg-"+r);if(el)el.innerHTML=GANGS.filter(g=>g[1]===r).map(([k,_,n,l,x])=>stub(k,n,l,NW,false,x+(OPS[k]?checklist("op"+GANGS.findIndex(g=>g[0]===k),"Operations robbed",OPS[k]):""))).join("")});
+
+
+
+/* ---------- counties ---------- */
+const CTY=[
+ {k:"vicedale",n:"Vice-Dale County",tag:"everything in excess",
+  lede:"The south-east corner of the state, and the one everybody has heard of. Vice-Dale runs from the towers and beaches of Vice City down through the suburbs to Hamlet and the start of the Keys Causeway. It's loud, rich, crowded and always busy.",
+  seat:"Vice City",covers:[["#vicecity","Vice City"],["#town-vicebeach","Vice Beach"],["#town-belville","Belville"],["#town-hamlet","Hamlet"]],
+  police:"Vice-Dale Police Department (VDPD), with Vice Beach PD on the island",
+  rf:"<b>Miami-Dade County</b>: Miami, Miami Beach and Homestead."},
+ {k:"mariana",n:"Mariana County",tag:"mostly water",
+  lede:"A sprawling, half-empty county. Mariana takes in the whole island chain, the Grassrivers wetlands and the quiet Gulf coast up to Capri. There are more boats than cars, and more gators than either.",
+  seat:"Not obvious. Key Lento and Capri are the main towns",covers:[["#keys","The Keys"],["#grassrivers","Grassrivers"],["#town-capri","Capri"],["#town-watsonbay","Watson Bay"]],
+  police:"Not spotted yet. Note the badge on the next car that chases you",
+  rf:"<b>Monroe County</b>, which covers the Florida Keys and the Everglades, with <b>Collier County</b>'s Naples coast for Capri."},
+ {k:"leonard",n:"Leonard County",tag:"suburbs and sugar",
+  lede:"Leonard is two places at once. On the coast it's the mall-and-cul-de-sac sprawl north of Vice City. Inland it runs out to the cane fields and the lake, where Ambrosia sits.",
+  seat:"Waning Sands on the coast, Ambrosia inland",covers:[["#town-waningsands","Waning Sands"],["#ambrosia","Ambrosia"],["#town-lakeleonida","Lake Leonida"]],
+  police:"Leonard County Sheriff",
+  rf:"<b>Broward County</b> on the coast, with the sheriff's cars to match. Inland it's the sugar towns around <b>Lake Okeechobee</b>.",
+  note:"Guides disagree about Ambrosia: some put it in Leonard County, others in a separate Ambrosia County. Check the in-game map and correct this if needed."},
+ {k:"kelly",n:"Kelly County",tag:"the forgotten coast",
+  lede:"The Gulf side of the state, and the part the tourist board would rather you skipped. Kelly is faded beach motels, mud parks, swamp roads and a big state prison, a long way from Vice City in every sense.",
+  seat:"Port Gellhorn",covers:[["#gellhorn","Port Gellhorn"]],
+  police:"Kelly County Police Department",
+  rf:"The <b>Florida Panhandle</b> and the Gulf coast around <b>Panama City</b>, with a bit of <b>Georgia</b>. The state prison is modelled on one near Augusta."},
+ {k:"lummox",n:"Lummox County",tag:"up in the hills",
+  lede:"The far north, where Leonida stops being flat. Lummox is pine forest, rivers and the slopes of Mount Kalaga: hunting country, backwoods country, and as far from the beach as the state gets.",
+  seat:"No real town yet. Moreau and Tallaloko are on the map",covers:[["#kalaga","Mount Kalaga"]],
+  police:"Not spotted yet",
+  rf:"<b>North Florida</b> and the <b>Georgia</b> uplands. Real Florida has nothing like Mount Kalaga, so this is where the map borrows most."}];
+$("counties").innerHTML=CTY.map(c=>`<article class="entry" id="county-${c.k}"><p class="kicker">COUNTY</p><h2>${esc(c.n)}</h2><div class="tag neon">${c.tag}</div>
+<p class="lede">${esc(c.lede)}</p><div class="facts cy"><h4>Fact file</h4><dl><dt>MAIN TOWN</dt><dd>${esc(c.seat)}</dd><dt>COVERS</dt><dd class="covers">${c.covers.map(([h,n])=>`<a href="${h}">${esc(n)}</a>`).join(", ")}</dd><dt>POLICE</dt><dd>${esc(c.police)}</dd></dl></div>
+<div class="box rf"><h4>The real Florida</h4>${c.rf}</div>${c.note?`<p class="note">${esc(c.note)}</p>`:""}<details class="more"><summary>Add notes</summary><div class="notes" data-note="c-${c.k}"></div></details></article>`).join("");
+const CKEY={"VICE-DALE":"vicedale","MARIANA":"mariana","LEONARD":"leonard","KELLY":"kelly","LUMMOX":"lummox"};
+function linkCounties(){document.querySelectorAll(".kicker").forEach(k=>{if(k.querySelector("a.clink"))return;k.innerHTML=k.innerHTML.replace(/\b(VICE-DALE|MARIANA|LEONARD|KELLY|LUMMOX) COUNTY\b/,(m,c)=>`<a class="clink" href="#county-${CKEY[c]}">${m}</a>`)})}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#town-"]');if(!a||typeof applyTown!=="function")return;const k=a.getAttribute("href").slice(6);if(TWN[k]){TOWN=k;applyTown()}},true);
+/* ---------- landmarks ---------- */
+const LTYPE=[["race","Raceways"],["visit","Visitor centres"],["air","Airports and airfields"],["power","Power stations"],["prison","Prisons"]];
+const LMK=[
+ ["l-gellhornrace","gellhorn","race","Gellhorn International Raceway","Leonida's proper road circuit, just south of Port Gellhorn, and the first real racetrack in a GTA game. Do the introductory lap and it opens up 11 races, from amateur events to supercars and superbikes. The layout is <b>Sebring</b> with famous corners from other circuits added: Eau Rouge from Spa, the Karussell from the Nürburgring and the Corkscrew from Laguna Seca."],
+ ["l-dragway","gellhorn","race","Gellhorn Dragway","A drag strip out at Wild Hog Point in Kelly County, with its own timed trial."],
+ ["l-mudclub","gellhorn","race","Thrillbilly Mud Club","The mud park on Route 32 in Kelly County, with eight off-road races. Wins here count towards the Repair Vehicle cheat, alongside Gellhorn and Boone."],
+ ["l-boone","vicecity","race","Boone Speedway","An oval in the south-west corner of Hamlet that runs elimination races, plus a timed trial. Hamlet's BMX stunt run is close by."],
+ ["l-ambrace","ambrosia","race","Ambrosia Raceway","Ambrosia's dirt-track speedway, home to demolition derbies. You race in its rental cars, not your own, and there's a timed trial."],
+ ["l-grassvisit","grassrivers","visit","Grassrivers Visitor Center","The national park's front door, signposted from the highway exit. Park, cross the road and go up the ramp to the upper walkway. The story sends you here once."],
+ ["l-kalagavisit","kalaga","visit","Mount Kalaga Visitor Center","The visitor centre for Mount Kalaga National Park. There's a stunt jump named after it nearby."],
+ ["l-vcia","vicecity","air","Vice City International Airport","The state's main airport, west of the city and signposted from the interstates as VCI Airport. The real-world model is <b>Miami International</b>."],
+ ["l-milezero","keys","air","Mile Zero Air Station","A military air base on Goose Key, near the end of the island chain. Expect fences, fast jets and a very short welcome. The real-world model is <b>Naval Air Station Key West</b>."],
+ ["l-gellhornair","gellhorn","air","Port Gellhorn Airfield","A small regional airfield serving the forgotten coast."],
+ ["l-kellyair","gellhorn","air","Kelly County Airfield","A rural airstrip in Kelly County."],
+ ["l-ambair","ambrosia","air","Ambrosia Airfield","A country airfield near Ambrosia, out among the cane fields."],
+ ["l-lummoxair","kalaga","air","Lummox County Airfield","A backwoods airstrip in Lummox County, in the mountain country."],
+ ["l-fuzzard","vicecity","power","Fuzzard Power Station","A nuclear and gas-fired plant on Peregrine Bay, on the coast east of Hamlet. Its towers are visible from the Keys. Some fan maps call it the Tortoise Head Power Plant. The real-world model is <b>Turkey Point</b>, near Homestead."],
+ ["l-lplvc","vicecity","power","LPL substations","Small power stations under the Downtown highway and in Balsero, part of a long Easter-egg trail that also runs through Key Lento."],
+ ["l-lplkeys","keys","power","Key Lento substation","A small power station by the road in northern Key Lento, just north of Kenton's dive shop. It's a stop on the power-station Easter-egg trail."],
+ ["l-hamletpen","vicecity","prison","Hamlet Correctional Institution","The state penitentiary just outside Hamlet, run by the Leonida Department of Corrections. Fan wikis also call it the Leonida Penitentiary. The gate copies <b>New River Correctional</b> in Raiford, and the location matches <b>Homestead Correctional</b>."],
+ ["l-statepen","gellhorn","prison","Leonida State Prison","A large prison complex in Kelly County, near Gellhorn International Raceway. Its model is a Georgia jail, <b>Augusta State Medical Prison</b>."]];
+function renderLandmarks(){REGIONS.forEach(([r])=>{const el=$("rl-"+r);if(!el)return;
+ const html=LTYPE.map(([t,lab])=>{const it=LMK.filter(x=>x[1]===r&&x[2]===t).map(([k,_,__,n,l])=>stub(k,n,l,"LANDMARK"));return it.length?`<h4 class="grp">${lab}</h4>`+it.join(""):""}).join("");
+ el.innerHTML=html;$("rsl-"+r).hidden=!html})}
+renderLandmarks();
+/* ---------- towns & districts ---------- */
+const TOWNS=[
+ {k:"vicebeach",r:"vicecity",n:"Vice Beach",line:"The barrier island",kick:"DISTRICT • VICE-DALE COUNTY",tag:"sun and fun",m:["Vice Beach","Ocean Beach","South Beach","Leaf Links","Venetian Islands"],
+  lede:"Across the causeways from the mainland, Vice Beach is the Vice City on the postcards: pastel Art Deco hotels along Ocean Beach, the clubs and neon of South Beach, and a string of moneyed islands across the bay.",
+  get:`Take any causeway east from Downtown. Once you're over the water you're on the island, policed by its own ${pl("Vice Beach PD")}.`,
+  dm:"<b>Effluvia at sunset.</b> The rooftop bar looks back across the bay at the Downtown skyline. Then walk it off on the Leaf Links golf course.",
+  rf:"Vice Beach is <b>Miami Beach</b>. Ocean Beach is the Art Deco strip along <b>Ocean Drive</b>, rebuilt almost hotel for hotel, and the islands in the bay are the <b>Venetian Islands</b>.",
+  best:"beaches, nightlife and being seen."},
+ {k:"hamlet",r:"vicecity",n:"Hamlet",line:"Last stop before the Keys",kick:"AROUND VICE CITY • VICE-DALE COUNTY",tag:"end of the mainland",m:["Hamlet"],
+  lede:"Low-rise, sun-bleached and nothing like the neon up the road, Hamlet is the last town on the mainland before the causeway to the Keys. A water tower, an old main street, a truck stop and, just outside town, the state penitentiary.",
+  get:`Head south out of Vice City and keep going until the suburbs thin out. Hamlet sits on the road to the ${pl("Keys Causeway")}, a short hop north of Key Lento, with the Grassrivers starting at its western edge.`,
+  dm:"<b>A frame of pool at Skeeter's.</b> It's one of only seven bars in Leonida with someone to play against, so it counts towards 100%.",
+  rf:"Hamlet is <b>Homestead</b>, the last city before the Florida Keys. The water tower and the historic downtown on <b>Krome Avenue</b> are lifted almost directly. The real town was flattened by <b>Hurricane Andrew</b> in 1992.",
+  best:"pool, a quiet drive, and a last stop before the Keys."},
+ {k:"belville",r:"vicecity",n:"Belville",line:"Everyday Vice City",kick:"AROUND VICE CITY • VICE-DALE COUNTY",tag:"locals only",m:["Belville"],
+  lede:"Most visitors only know Belville as a name on a highway exit sign. It's an inland residential neighbourhood with no postcard views, which is exactly why it feels like the real Vice City.",
+  get:`Take the interstate inland from Downtown and follow the exit signs. Fan mappers place it next to ${pl("Ekanfinaka")}, the city's Allapattah.`,
+  dm:"<b>The Thirsty Wolf.</b> A proper neighbourhood bar, and one of the seven pool opponents you need for 100%.",
+  rf:"Fans read Belville as Miami's <b>Brownsville</b>, a historically Black neighbourhood that sits beside <b>Allapattah</b>. Rockstar hasn't confirmed it.",
+  best:"a drink away from the tourists."},
+ {k:"capri",r:"grassrivers",n:"Capri",line:"Quiet money on the Gulf",kick:"TOWN • MARIANA COUNTY",tag:"gulf coast calm",m:["Capri","Tortoise Lake","Belpoint"],
+  lede:"Leonida's other resort, and the polite one. Capri is a well-off, slow-paced town on the Gulf coast, wrapped around Tortoise Lake and facing Capri Sound, with a pier, a ballpark for the Capri City Jackals and the feel of somewhere money goes to retire.",
+  get:`It's in the far west of the state, up the Gulf coast from the Grassrivers. Road and rail bridges over the ${pl("Nehrling River")} link it to North Mariana County, and Gellhorn Raceway is further up the coast.`,
+  dm:"<b>Smooth Sand.</b> The meditation spot on a sandbar off the west side of town, best at sunset.",
+  rf:"Capri is mostly <b>Naples</b>: the welcome sign and the pier come from there, and the name is a joke, since Capri is the island in the Bay of Naples. The lake borrows from <b>Lake Mirror</b> in Lakeland and the ballpark from <b>Sebring</b>.",
+  best:"sunsets, the pier and a slower pace.",
+  note:"Capri isn't really swamp country. It's filed here because it shares Mariana County with the Grassrivers."},
+ {k:"watsonbay",r:"grassrivers",n:"Watson Bay",line:"Where the swamp meets the sea",kick:"TOWN • MARIANA COUNTY",tag:"end of the road",m:["Watson Bay"],
+  lede:"A small fishing town where the Grassrivers run out into the Gulf. A marina, a bank, a Pay 'n' Spray, a gun shop with the subtle name Guns Aplenty!, and the kind of quiet that makes you wonder who's watching.",
+  get:`It's on the far south-west coast of the Grassrivers. ${pl("Sweetbay Road")} runs north out of town towards Big Pine; otherwise, come by boat.`,
+  dm:"<b>The Bite House.</b> Seafood on the waterfront, eaten with one eye on the boats coming in.",
+  rf:"Watson Bay looks like <b>Cedar Key</b> but sits where <b>Everglades City</b> and <b>Chokoloskee</b> are. The name probably nods to <b>Edgar Watson</b>, the Everglades planter shot by his Chokoloskee neighbours in 1910.",
+  best:"fishing, boats and keeping your head down."},
+ {k:"waningsands",r:"vicecity",n:"Waning Sands",line:"Suburbia north of the city",kick:"AROUND VICE CITY • LEONARD COUNTY",tag:"mall country",m:["Waning Sands"],
+  lede:"North of Vice City the towers give way to strip malls, cul-de-sacs and sheriff's cruisers. Waning Sands is that suburbia: the Evergreen shopping mall, Leonard County Sheriff patrols, and a beach that's slowly being washed away.",
+  get:`Take ${pl("Interstate 97")} north out of Vice City. The signs list Waning Sands alongside Leonard County.`,
+  dm:"<b>Seaside.</b> The meditation spot on the Waning Sands coast, a quiet escape from the mall car parks.",
+  rf:"Waning Sands is southern <b>Broward County</b>, around <b>North Miami Beach</b> and <b>Aventura</b>. The name is a dig at Broward's beach erosion, and the Leonard County Sheriff cars copy the <b>Broward Sheriff's Office</b> livery.",
+  best:"shopping, a quiet beach and getting out of the city."},
+ {k:"lakeleonida",r:"ambrosia",n:"Lake Leonida",line:"The big lake in the middle",kick:"LANDMARK • CENTRAL LEONIDA",tag:"the big o",m:["Lake Leonida"],
+  lede:"The largest stretch of inland water in the state fills the middle of the map. Ambrosia sits on its south-western shore, among the sugar cane fields that feed the Allied Crystal refinery.",
+  get:`Head inland from either coast and aim for the middle of the map. Ambrosia is the way in, on the ${pl("south-western shore")}.`,
+  dm:"<b>Cane-burning season at dusk.</b> The fields around the lake are set alight before harvest, and the smoke turns the sunset orange.",
+  rf:"Lake Leonida is <b>Lake Okeechobee</b>, Florida's \"Big O\". The sugar country around its southern shore, centred on <b>Clewiston</b>, \"America's Sweetest Town\", is Ambrosia's model.",
+  best:"big skies, fishing and the sugar towns."}];
+const TWN={};TOWNS.forEach(t=>TWN[t.k]=t);
+const tRe=t=>new RegExp("("+t.m.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\\b","i");
+let TOWN=null;
+REGIONS.forEach(([r])=>{const el=$("rt-"+r);if(!el)return;const ts=TOWNS.filter(t=>t.r===r);if(!ts.length){el.remove();return}
+ el.innerHTML=`<h3>${{vicecity:"Districts and towns",ambrosia:"Places"}[r]||"Towns"}</h3><p class="note">Tap a card to read about it and show only what's there. Tap it again to see the whole region.</p><div class="tgrid">${ts.map(t=>`<button type="button" class="tcard" data-town="${t.k}" aria-pressed="false"><b>${esc(t.n)}</b><small>${esc(t.line)}</small><span class="tn"></span></button>`).join("")}</div>`+
+ ts.map(t=>`<article class="entry tentry" id="town-${t.k}" hidden><p class="kicker">${t.kick}</p><h2>${esc(t.n)}</h2><div class="tag neon">${t.tag}</div>
+<div class="shot" data-img="t-${t.k}"></div><p class="lede">${esc(t.lede)}</p><h3>Getting there</h3><p>${t.get}</p>
+<div class="box dm"><h4>Don't miss</h4>${t.dm}</div><div class="box rf"><h4>The real Florida</h4>${t.rf}</div>
+<p class="note"><b>Best for</b> ${esc(t.best)}</p>${t.note?`<p class="note">${esc(t.note)}</p>`:""}<div class="notes" data-note="t-${t.k}"></div>
+<div class="telse"></div></article>`).join("")+`<div class="tbar" hidden><span></span><button type="button" data-town-clear>Show everything</button></div>`});
+$("townList").innerHTML=TOWNS.map(t=>`<option value="${esc(t.n)}">`).join("");
+const sectionItems=sec=>[...sec.querySelectorAll(":scope > .rsec:not(.towns)")].filter(w=>!w.querySelector("[id^='rs-']"));
+function townCounts(){TOWNS.forEach(t=>{const sec=$("t-"+t.r),re=tRe(t);let n=0;sectionItems(sec).forEach(w=>w.querySelectorAll("article.entry").forEach(a=>{if(re.test(a.textContent))n++}));
+ const b=document.querySelector(`.tcard[data-town="${t.k}"] .tn`);if(b)b.textContent=n?`${n} ${n===1?"ENTRY":"ENTRIES"}`:"NOTHING FILED YET"})}
+function applyTown(){REGIONS.forEach(([r])=>{const sec=$("t-"+r);if(!sec)return;const t=TOWN&&TWN[TOWN]&&TWN[TOWN].r===r?TWN[TOWN]:null,re=t&&tRe(t);
+ sec.querySelectorAll(".tcard").forEach(c=>c.setAttribute("aria-pressed",String(!!t&&c.dataset.town===t.k)));
+ sec.querySelectorAll(".tentry").forEach(a=>a.hidden=!t||a.id!=="town-"+t.k);
+ const bar=sec.querySelector(".tbar");if(bar){bar.hidden=!t;if(t)bar.querySelector("span").textContent=`Showing only ${t.n}`}
+ sectionItems(sec).forEach(w=>{w.querySelectorAll(".tnone").forEach(x=>x.remove());const arts=[...w.querySelectorAll("article.entry")];
+  arts.forEach(a=>a.hidden=!!t&&!re.test(a.textContent));
+  w.querySelectorAll("h4.grp").forEach(h=>{let el=h.nextElementSibling,any=false;while(el&&!el.matches("h4.grp")){if(el.matches("article")&&!el.hidden)any=true;el=el.nextElementSibling}h.hidden=!!t&&!any});
+  w.querySelectorAll(":scope > p.note, [id^='rv-'] > p.note").forEach(p=>p.hidden=!!t);
+  if(t&&!arts.some(a=>!a.hidden)&&w.querySelector("h3"))w.querySelector("h3").insertAdjacentHTML("afterend",`<p class="tnone">Nothing filed under ${esc(t.n)} yet.</p>`)});
+ if(t){const box=sec.querySelector(`#town-${t.k} .telse`),hits=[];
+  document.querySelectorAll("section[id^='t-']").forEach(s=>{if(s===sec)return;const tab=s.id.slice(2),tn=(TABS.find(x=>x[0]===tab)||[])[1]||tab;
+   s.querySelectorAll("article.entry:not(.tentry)").forEach(a=>{if(a.querySelector(".cl"))return;if(re.test(a.textContent)){const h=a.querySelector("h2,h3");if(h)hits.push([tab,tn,h.textContent.trim(),a.id])}});
+   s.querySelectorAll(".cl label").forEach(l=>{if(re.test(l.textContent)){const w=l.closest(".clw"),h=w&&w.querySelector(".clh b"),a=l.closest("article.entry"),ah=a&&a.querySelector("h2,h3");hits.push([tab,tn,(ah?ah.textContent.trim()+" › ":"")+l.querySelector("span").firstChild.textContent.trim(),a&&a.id])}})});
+  const seen=new Set();box.innerHTML=hits.length?`<h3>Elsewhere in the guide</h3>`+hits.filter(h=>{const k=h[0]+h[2];if(seen.has(k))return false;seen.add(k);return true}).map(([tab,tn,l,id])=>`<a href="#${id||tab}">${esc(l)} <small>· ${esc(tn)}</small></a>`).join(""):""}})}
+document.addEventListener("click",e=>{const c=e.target.closest(".tcard");if(c){TOWN=TOWN===c.dataset.town?null:c.dataset.town;applyTown();if(TOWN)$("town-"+TOWN).scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(e.target.closest("[data-town-clear]")){const sec=e.target.closest("section");TOWN=null;applyTown();const g=sec.querySelector(".towns");if(g)g.scrollIntoView({block:"start"})}});
+window.__towns=1;linkCounties();
+$("vArea").addEventListener("change",()=>{const t=TOWNS.find(x=>x.n.toLowerCase()===$("vArea").value.trim().toLowerCase());if(t)$("vReg").value=t.r});
+if($("critOps"))$("critOps").innerHTML=checklist("op9","Other criminal operations",CRIM,"Spread across Leonida, with no gang attached. They count towards the 39 and the Pest Control trophy.");
+const opCount=()=>Object.keys(S.f).filter(k=>/^op\d-/.test(k)&&k!=="op6-illegal-goods-store").length;
+function totals(){if($("opTotal")){const groups=[0,1,2,3,4,5,6,7,9].filter(i=>Object.keys(S.f).some(k=>k.startsWith("op"+i+"-")&&k!=="op6-illegal-goods-store")).length;$("opTotal").innerHTML=`<h4>${opCount()} of 39 operations robbed</h4>${groups} of 9 groups hit for Pest Control.`}const c=Object.keys(S.f).filter(k=>/^cx\d-/.test(k)).length,t=Object.keys(S.f).filter(k=>/^tr(\d-|-platinum)/.test(k)).length;
  if($("cxTotal"))$("cxTotal").innerHTML=`<h4>${c} of 80 challenges done</h4>${c>=70?"Enough for 100%.":`${70-c} more for 100%`}${c>=50?" · One Last Thing trophy earned.":` · ${50-c} more for the One Last Thing trophy.`}`;
  if($("trTotal"))$("trTotal").innerHTML=`<h4>${t} of 55 trophies</h4>Tick them off as they pop.`}
 const MED=[["Jason's House Balcony","Key Lento. Missable: Chapter 1 only, with Lucia after Down to Earth"],["Smooth Sand (Jason)","Sandbar off Capri, Mariana County"],["Smooth Sand (Lucia)",""],["Swamp (Jason)","Buckskin Swamp, Kelly County"],["Swamp (Lucia)",""],["Camp Moonflower (Jason)","Emerald River, Kelly County"],["Camp Moonflower (Lucia)",""],["Red Rocks (Jason)","Near Manifest Canyon"],["Red Rocks (Lucia)",""],["Water Wheel (Jason)","South Moreau, Lummox County"],["Water Wheel (Lucia)",""],["Jutting Cliff (Jason)","Mount Kalaga National Park"],["Jutting Cliff (Lucia)",""],["Waterfall (Jason)","Northwest of Tallaloko, Lummox County"],["Waterfall (Lucia)",""],["Seaside (Jason)","Waning Sands, Leonard County"],["Seaside (Lucia)",""],["Mount Kalaga Summit","Only appears once all the others are done"]];
@@ -857,7 +1021,7 @@ $("cocktails").innerHTML=COCKTAILS.filter(d=>d.k==="take").map(d=>`<article clas
 <ul>${d.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="dm2">${esc(d.m)}</p>${d.f?`<p class="df">${esc(d.f)}</p>`:""}</article>`).join("");
 
 const VEN={shop:[["inked","The Inked Mermaid","Tattoo studio in Key Lento, handy for a first bit of ink."],["barnacle","Barnacle Beauties","Unisex salon down in the Keys."],["crossheart","Cross My Heart Tattoos","Vice City tattoo studio, north of Panos Plaza."],["phils","Phil's Ammu-Nation","The series' favourite gun counter, now in Vice-Dale County."]],club:[["nine1nine","NINE1NINE","Nightclub in Downtown Vice City."],["vault","The Vault","A more traditional nightclub, just north of Downtown Vice City."],["jack","Jack of Hearts","Strip club and nightclub hybrid in Crosstown, Vice City."],["delights","Delights Cabaret","Port Gellhorn's strip club, a short walk from the Starlet Motel."]],
-bar:[["rusty","The Rusty Anchor","Key Lento's dive bar: bait, beer and boat gossip."],["effluvia","Effluvia","Rooftop bar and lounge on Vice Beach."],["hoodwinks","Hoodwinks Liquor Bar","Neighbourhood bar in Crosstown, Vice City."],["thirsty","The Thirsty Wolf","Bar in Vice-Dale County."],["chickys","Chicky's Tiki Bar","Tiki bar down in the Keys."],["mutineer","The Cheeky Mutineer","Keys bar for the sunburnt and the thirsty."],["manatee","Manatee's Rest","Waterside bar in the Keys."],["hoghouse","The Hog House Bar","Kelly County bar. Expect bikes outside."]],
+bar:[["rusty","The Rusty Anchor","Key Lento's dive bar: bait, beer and boat gossip."],["effluvia","Effluvia","Rooftop bar and lounge on Vice Beach."],["hoodwinks","Hoodwinks Liquor Bar","Neighbourhood bar in Crosstown, Vice City."],["thirsty","The Thirsty Wolf","Neighbourhood bar in Belville, Vice-Dale County."],["chickys","Chicky's Tiki Bar","Tiki bar down in the Keys."],["mutineer","The Cheeky Mutineer","Keys bar for the sunburnt and the thirsty."],["manatee","Manatee's Rest","Waterside bar in the Keys."],["hoghouse","The Hog House Bar","Kelly County bar. Expect bikes outside."]],
 eat:[["hanks","Hank's Waffles","Waffle-house diner on the Gulf coast, around Port Gellhorn."],["burgershot","Burger Shot","The series classic is back, but there's only one, in Ocean Beach."],["pollo","Pollo Diablo","Leonida's biggest fast-food chain, with five branches."],["tacobomb","Taco Bomb","Roadside taco chain out in the sticks."],["valentins","Valentin's Cuban Cuisine","Cuban kitchen in Vice City."],["reggies","Reggie's Family Soul Food","Soul food spot in Vice City."],["blend","Blend Coffee House","Vice City coffee stop."]]};
 const VREG={"inked": "keys", "barnacle": "keys", "crossheart": "vicecity", "phils": "vicecity", "nine1nine": "vicecity", "vault": "vicecity", "jack": "vicecity", "delights": "gellhorn", "rusty": "keys", "effluvia": "vicecity", "hoodwinks": "vicecity", "thirsty": "vicecity", "chickys": "keys", "mutineer": "keys", "manatee": "keys", "hoghouse": "gellhorn", "hanks": "gellhorn", "burgershot": "vicecity", "pollo": "all", "tacobomb": "all", "valentins": "vicecity", "reggies": "vicecity", "blend": "vicecity"};
 const VTYPE=[["club","Clubs"],["bar","Bars"],["eat","Eateries"],["shop","Shops"]],RN=Object.fromEntries(REGIONS);
@@ -869,7 +1033,7 @@ function renderVenues(){
  $("vChains").innerHTML=VTYPE.flatMap(([t])=>VEN[t].filter(([k])=>VREG[k]==="all").map(([k,n,l])=>stub("v-"+k,n,esc(l),"NOT WRITTEN UP YET"))).join("");
  const loose=S.v.filter(x=>!RN[x.r]);
  $("vUnsorted").innerHTML=loose.length?`<p class="note">These were added before the guide was split into regions. Pick a region for each and it'll move there.</p>`+loose.map(x=>mineStub(x).replace('<details class="more">',`<label class="vrmove">Move to <select data-vr="${x.id}"><option value="">Choose a region</option>${REGIONS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select></label><details class="more">`)).join(""):`<p class="note">Places you add appear in their region's tab.</p>`;
- REGIONS.forEach(([r])=>{["rsp-","rsg-"].forEach(p=>{const w=$(p+r);if(w){const c=w.querySelector("div[id]");w.hidden=!c.innerHTML.trim()}})})}
+ REGIONS.forEach(([r])=>{["rsp-","rsg-"].forEach(p=>{const w=$(p+r);if(w){const c=w.querySelector("div[id]");w.hidden=!c.innerHTML.trim()}})});if(window.__towns){townCounts();applyTown()}}
 function renderStory(){const chap=(i,label)=>{const a=S.m["c"+i]||[],d=a.filter(Boolean).length;
   return `<div class="storyc"><h4 class="grp">Chapter ${i+1}${TITLES[i]?` · ${esc(TITLES[i])}`:""} <small>${d}/${CH[i]}</small></h4><ol>${a.map((on,j)=>`<li class="${on?"on":""}">${esc(known(i,j)||S.n[`c${i}-${j+1}`]||`Mission ${j+1}`)}</li>`).join("")}</ol></div>`};
  const RS={keys:[0],gellhorn:[1],vicecity:[2,3,4]};
@@ -928,6 +1092,7 @@ function goals(){const out=[],done=Object.values(S.m).reduce((s,a)=>s+a.filter(B
  const cnt=p=>Object.keys(S.f).filter(k=>k.startsWith(p)).length;
  out.push({l:"Mini golf courses",have:cnt("mg-"),need:2,tab:"activities"});
  out.push({l:"Pool opponents beaten",have:cnt("pool-"),need:5,tab:"activities"});
+ out.push({l:"Gang operations robbed",have:opCount(),need:39,tab:"pg-collect"});
  out.push({l:"Challenges",have:Object.keys(S.f).filter(k=>/^cx\d-/.test(k)).length,need:70,tab:"challenges"});
  return out}
 function renderLeft(){if(!$("leftList"))return;const g=goals(),row=x=>`<a class="lrow" href="#${x.tab}"><div class="lt">${esc(x.l)}<span>${x.have>=x.need?"Done":`${x.need-x.have} more`}</span></div>${bar(Math.min(x.have,x.need),x.need)}<small>${x.have} of ${x.need} needed</small></a>`;
@@ -1008,7 +1173,7 @@ $("vForm").addEventListener("submit",e=>{e.preventDefault();const n=$("vName").v
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rmv]");if(!b)return;const id=b.dataset.rmv,x=S.v.find(v=>v.id===id);
  if(b.dataset.armed){S.v=S.v.filter(v=>v.id!==id);delete S.notes["u-"+id];saveImg("u-"+id,null);renderVenues();renderNotes();renderShots();save()}
  else{b.dataset.armed=1;b.textContent="Tap again to remove";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Remove"}},3500)}});
-function renderAll(){renderSF();STATIONS.forEach(x=>renderQz(x.k));document.querySelectorAll("[data-flag]").forEach(el=>el.checked=!!S.f[el.dataset.flag]);clCounts();renderChapters();renderCounters();renderVenues();renderNotes();
+function renderAll(){setTimeout(()=>{townCounts();applyTown()});renderSF();STATIONS.forEach(x=>renderQz(x.k));document.querySelectorAll("[data-flag]").forEach(el=>el.checked=!!S.f[el.dataset.flag]);clCounts();renderChapters();renderCounters();renderVenues();renderNotes();
  document.querySelectorAll("[data-t5]").forEach(el=>{const v=(S.t5[el.dataset.t5]||[])[+el.dataset.i]||"";if(v&&![...el.options].some(o=>o.value===v))el.add(new Option(v,v),1);el.value=v});renderShots();stats()}
 renderAll();renderShots();{const sub=show();if(sub)setTimeout(()=>sub.scrollIntoView({block:"start"}),50)}
 
