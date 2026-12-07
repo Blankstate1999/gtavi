@@ -193,6 +193,10 @@ html{overflow-x:clip;scroll-padding-top:64px}
 .tools summary{padding:12px 0;cursor:pointer;font-weight:700;min-height:44px}
 .tools textarea{width:100%;min-height:80px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.egw{margin:10px 0 14px}.egw h4{margin:0 0 6px;font:400 18px Anton,sans-serif}.egw h4 small{font:700 12px Lato,sans-serif;color:var(--mute);margin-left:6px}
+.eg{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}.eg th{font:700 12px Lato,sans-serif;color:var(--mute);text-align:center}.eg th[scope=row]{text-align:left;width:33%;color:var(--ink);font-size:11.5px;letter-spacing:-.01em}.eg th small{font-weight:400}
+.egc{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#fff;font:900 20px Lato,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}.egc.on{background:var(--mag);border-color:var(--mag)}.egc small{font:700 10px Lato,sans-serif}
+.endc .strip{margin:8px 0}.endc .endname{font:400 20px/1.2 Anton,sans-serif;margin:6px 0;color:var(--mag)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .storyc ol{margin:4px 0 12px;padding-left:28px;font-size:15px;line-height:1.55}.storyc li.on{color:var(--mute)}.storyc li.on::after{content:" ✓";color:#E4157F;font-weight:700}
 .storyc h4 small{font-family:Lato,sans-serif;font-size:12px;color:var(--mute);margin-left:6px}
 .pgs{padding-top:8px;margin-top:18px;border-top:2px solid var(--line)}.pgs:first-of-type{border-top:0}
@@ -234,14 +238,14 @@ a.stat{text-decoration:none;color:inherit}
 <section id="t-leonida">
 <p class="kicker">THE ROUGH GUIDE TO LEONIDA</p>
 <h2>Leonida</h2>
-<p class="note">A traveller's guide, region by region. Each region has its own tab with the people, places, gangs and story you'll find there. The checklists live in Progress.</p>
+<p class="note">A traveller's guide, region by region. Each region has its own tab with the people, places and gangs you'll find there. The checklists live in Progress.</p>
 <article class="entry" id="e-map"><p class="kicker">OVERVIEW</p><h2>The state of Leonida</h2><div class="tag neon">wish you were here</div>
 <div class="shot tall map" data-img="map"></div>
 <p>Six regions, one long peninsula and a lot of coastline: the neon of Vice City in the south-east, the Keys trailing off the tip, the Grassrivers wetlands in the middle, and Port Gellhorn, Ambrosia and Mount Kalaga to the north and west.</p></article>
 <h3>The five counties</h3>
 <p class="note">The tabs follow Leonida's six regions, which is how you'll travel it. Behind them are five counties, which is how the state is run: who polices it, what the road signs say and which part of real Florida it's sending up. A county line runs across the top of every region and town, and tapping it brings you back here.</p>
 <div id="counties"></div>
-<h3>The leads</h3><div id="peopleMain"></div>
+
 <h3>Everywhere you go</h3>
 <p class="note">Chains with branches all over the state.</p>
 <div id="vChains"></div>
@@ -327,7 +331,7 @@ a.stat{text-decoration:none;color:inherit}
 <div class="notes" data-note="dive"></div>
 </article></div>
 <div class="rsec" id="rsg-keys"><h3>Gangs</h3><div id="rg-keys"></div></div>
-<div class="rsec"><h3>The story here</h3><div id="rs-keys"></div></div>
+
 </section>
 <section id="t-vicecity" hidden>
 <article class="entry" id="e-place0">
@@ -349,7 +353,7 @@ a.stat{text-decoration:none;color:inherit}
 <div class="rsec" id="rsl-vicecity"><h3>Landmarks</h3><div id="rl-vicecity"></div></div>
 <div class="rsec"><h3>Things to do</h3><article class="entry sm"><div class="stub"><h3>Leaf Links Golf Challenge</h3><span class="badge">SEE <a href="#activities">ACTIVITIES</a></span></div><p style="margin:4px 0">Full-size golf on Vice Beach.</p></article><article class="entry sm"><div class="stub"><h3>Art of Leonida</h3><span class="badge">SEE <a href="#culture">CULTURE</a></span></div><p style="margin:4px 0">The street-art collections, mostly around Stockyard.</p></article></div>
 <div class="rsec" id="rsg-vicecity"><h3>Gangs</h3><div id="rg-vicecity"></div></div>
-<div class="rsec"><h3>The story here</h3><div id="rs-vicecity"></div></div>
+
 </section>
 <section id="t-grassrivers" hidden>
 <article class="entry" id="e-place1">
@@ -371,7 +375,7 @@ a.stat{text-decoration:none;color:inherit}
 <div class="rsec" id="rsl-grassrivers"><h3>Landmarks</h3><div id="rl-grassrivers"></div></div>
 <div class="rsec"><h3>Things to do</h3><article class="entry sm"><div class="stub"><h3>King Gator Adventure Golf</h3><span class="badge">SEE <a href="#activities">ACTIVITIES</a></span></div><p style="margin:4px 0">Mini golf with the reptiles, out at Buckskin Swamp.</p></article></div>
 <div class="rsec" id="rsg-grassrivers"><h3>Gangs</h3><div id="rg-grassrivers"></div></div>
-<div class="rsec"><h3>The story here</h3><div id="rs-grassrivers"></div></div>
+
 </section>
 <section id="t-gellhorn" hidden>
 <article class="entry" id="e-place2">
@@ -431,7 +435,7 @@ a.stat{text-decoration:none;color:inherit}
 <div class="notes" data-note="mud"></div>
 </article></div>
 <div class="rsec" id="rsg-gellhorn"><h3>Gangs</h3><div id="rg-gellhorn"></div></div>
-<div class="rsec"><h3>The story here</h3><div id="rs-gellhorn"></div></div>
+
 </section>
 <section id="t-ambrosia" hidden>
 <article class="entry" id="e-place3">
@@ -453,7 +457,7 @@ a.stat{text-decoration:none;color:inherit}
 <div class="rsec" id="rsl-ambrosia"><h3>Landmarks</h3><div id="rl-ambrosia"></div></div>
 
 <div class="rsec" id="rsg-ambrosia"><h3>Gangs</h3><div id="rg-ambrosia"></div></div>
-<div class="rsec"><h3>The story here</h3><div id="rs-ambrosia"></div></div>
+
 </section>
 <section id="t-kalaga" hidden>
 <article class="entry" id="e-place4">
@@ -474,7 +478,7 @@ a.stat{text-decoration:none;color:inherit}
 <div class="rsec" id="rsl-kalaga"><h3>Landmarks</h3><div id="rl-kalaga"></div></div>
 <div class="rsec"><h3>Things to do</h3><article class="entry sm"><div class="stub"><h3>Hunting</h3><span class="badge">SEE <a href="#activities">ACTIVITIES</a></span></div><p style="margin:4px 0">Mount Kalaga National Park is the home of Leonida's hunting.</p></article></div>
 <div class="rsec" id="rsg-kalaga"><h3>Gangs</h3><div id="rg-kalaga"></div></div>
-<div class="rsec"><h3>The story here</h3><div id="rs-kalaga"></div></div>
+
 </section>
 <section id="t-culture" hidden>
 <p class="kicker">CULTURE • SCENES, ART AND DRINK</p>
@@ -543,7 +547,7 @@ a.stat{text-decoration:none;color:inherit}
 <section id="t-progress" hidden>
 <p class="kicker">PROGRESS • THE CHECKLISTS</p>
 <h2>Progress</h2>
-<div class="jump pgj"><a href="#pg-left">What's left</a><a href="#pg-missions">Missions</a><a href="#pg-collect">Collectibles</a><a href="#pg-shops">Shops</a><a href="#pg-chal">Challenges</a><a href="#pg-troph">Trophies</a></div>
+<div class="jump pgj"><a href="#pg-left">What's left</a><a href="#pg-missions">Missions</a><a href="#pg-collect">Collectibles</a><a href="#pg-shops">Shops</a><a href="#pg-chal">Challenges</a><a href="#pg-troph">Trophies</a><a href="#pg-endings">Endings</a></div>
 <div class="pgs" id="pg-left"><p class="kicker">PROGRESS • 100%</p>
 <h2>What's left</h2><div class="tag neon">nearly there</div>
 <p class="note">Everything still to do for 100% completion, pulled from the other tabs. Tap an item to go to it.</p>
@@ -586,6 +590,27 @@ a.stat{text-decoration:none;color:inherit}
 <div class="box dm" id="cxTotal"></div>
 <div id="cxList"></div>
 <div class="notes" data-note="challenges"></div></div>
+<div class="pgs" id="pg-endings"><p class="kicker">PROGRESS • THE FINALE</p><h2>Endings log</h2><div class="tag neon">how did it end?</div>
+<p class="note">Log each run through the finale: the profiles, relationship and savings you went in with, the choices you made, and what happened. Make a base save before the finale, reload it, change one thing and go again. The ending itself is hidden behind a tap, so this page stays safe to show people.</p>
+<h3>Combinations tried</h3>
+<p class="note">Tap a box to tick a combination off. Boxes fill in by themselves when a logged run below matches. Where Jason's and Lucia's profiles differ, the grid uses the worse of the two.</p>
+<div id="endGrids"></div>
+<h3>Runs</h3>
+<div id="endList"></div>
+<article class="entry" id="addEnding"><p class="kicker">NEW RUN</p><h3 style="margin-top:2px" id="eFormTitle">Log an ending</h3>
+<form id="eForm" class="vform">
+<label>Run name<input id="eT" maxlength="60" placeholder="e.g. Ending 1"></label>
+<label>Jason's profile<select id="eJ"></select></label>
+<label>Lucia's profile<select id="eL"></select></label>
+<label>Relationship<select id="eRel"></select></label>
+<label>Family Savings ($)<input id="eSav" inputmode="numeric" maxlength="10" placeholder="e.g. 1300000"></label>
+<label class="wide">Finale choices and moments<input id="eCh" maxlength="300" placeholder="e.g. Missed the black in the pool game"></label>
+<label class="wide">The ending you got (hidden until tapped)<input id="eEnd" maxlength="80" placeholder="Its name or a few words"></label>
+<label class="wide">Notes<input id="eNt" maxlength="400" placeholder="How it felt, what you'd change next time (optional)"></label>
+<button class="btn" type="submit" id="eSave">Save this run</button> <button class="btn ghost" type="button" id="eCancel" hidden>Cancel edit</button>
+</form></article>
+<div class="notes" data-note="endings"></div>
+</div>
 <div class="pgs" id="pg-troph"><p class="kicker">PROGRESS • PLAYSTATION</p>
 <h2>Trophies</h2><div class="tag neon">vice got a price</div>
 <p class="note">55 trophies: one Platinum, two Gold, six Silver and 46 Bronze, all single-player. Using any cheat disables trophies, so save cheats until you're done. The story and secret trophies are folded away to avoid spoilers.</p>
@@ -763,7 +788,9 @@ const KEY="leonida-tracker-v1",IKEY="leonida-img-";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const str=(v,n)=>String(v==null?"":v).slice(0,n);
-const clean=o=>{const r={m:{},n:{},c:{},o:{},notes:{},tr:{},top:["","","","",""],golf:{s:Array(18).fill(""),best:0},f:{},v:[],t5:{}};if(!o||typeof o!=="object")o={};
+const EPROF=["Professional","Hardened","Violent","Psycho","Irredeemable"],RELN=["","1","2","3","4 · Hot Together"];
+const clean=o=>{const r={m:{},n:{},c:{},o:{},notes:{},tr:{},top:["","","","",""],golf:{s:Array(18).fill(""),best:0},f:{},v:[],t5:{},e:[]};if(!o||typeof o!=="object")o={};
+ if(Array.isArray(o.e))r.e=o.e.filter(x=>x&&typeof x==="object"&&/^[a-z0-9]{4,12}$/.test(x.id)).slice(0,40).map(x=>({id:x.id,t:str(x.t,60),j:EPROF.includes(x.j)?x.j:"",l:EPROF.includes(x.l)?x.l:"",rel:["","1","2","3","4"].includes(String(x.rel))?String(x.rel):"",sav:Math.max(0,Math.min(99999999,parseInt(x.sav,10)||0)),ch:str(x.ch,300),end:str(x.end,80),nt:str(x.nt,400),at:str(x.at,10)}));
  const t5=o.t5&&typeof o.t5==="object"?o.t5:(Array.isArray(o.top)?{flash:o.top}:{});
  for(const k of ["flash","cocoteo","emotion","vcfm","stockyard","vcrr"])if(Array.isArray(t5[k]))r.t5[k]=[0,1,2,3,4].map(i=>str(t5[k][i],160));
  if(Array.isArray(o.v))r.v=o.v.filter(x=>x&&typeof x==="object"&&/^[a-z0-9]{4,12}$/.test(x.id)&&x.n).slice(0,200).map(x=>({id:x.id,n:str(x.n,60),t:["club","bar","eat","shop"].includes(x.t)?x.t:"bar",a:str(x.a,60),d:str(x.d,140),r:REGIONS.some(([k])=>k===x.r)?x.r:""}));
@@ -820,7 +847,7 @@ function refreshRow(k){const def=ALL.find(r=>r[0]===k),el=document.querySelector
 const DEF={map:["images/map.jpg","50% 45%","Map of Leonida"],mud:["images/mud.jpg","50% 30%","Mud-covered regulars at the Thrillbilly Mud Club"],"g-fcmc":["images/g-fcmc.jpg","50% 60%","Final Chapter MC riding through town"],"g-m7":["images/g-m7.jpg","50% 30%","M7 members"],keys:["images/keys.jpg","50% 50%","Leonida Keys postcard"],linda:["images/linda.jpg","40% 0","Linda outside the Starlet Motel"],golf:["images/golf.jpg","50% 35%","King Gator Adventure Golf"],flash:["images/flash-sq.jpg","50% 50%","Flash FM logo"],kenton:["images/kenton.jpg","50% 30%","Kenton with a speargun on the Island Dreams dock"],"p-donnie":["images/donnie.jpg","50% 25%","Donnie in a Snappy Hour T-shirt"],"p-shirley":["images/shirley.jpg","50% 35%","Shirley in a sun hat, holding her dog"]};
 ["Vice City","Grassrivers","Port Gellhorn","Ambrosia","Mount Kalaga National Park"].forEach((n,i)=>DEF["place"+i]=[`images/place${i}.jpg`,"50% 50%",`${n} postcard`]);
 [["jason","Jason Duval"],["lucia","Lucia Caminos"],["cal","Cal Hampton"],["boobie","Boobie Ike"],["drequan","Dre'Quan Priest"],["dimez","Real Dimez"],["raul","Raul Bautista"],["brian","Brian Heder"]].forEach(([k,n])=>DEF["p-"+k]=[`images/p-${k}.jpg`,"50% 0",`${n} artwork`]);
-DEF["p-jason"]=["images/jason.webp","50% 20%","Jason Duval artwork"];DEF["p-lucia"]=["images/lucia.webp","50% 25%","Lucia Caminos artwork"];DEF["p-arnold"]=["images/arnold.jpg","48% 30%","Arnold in aviators"];DEF["p-joey"]=["images/joey.webp","52% 30%","Joey outside the garage"];DEF["p-lori"]=["images/lori.webp","62% 25%","Lori with a drink in hand"];
+DEF["p-jason"]=["images/jason.webp","50% 20%","Jason Duval artwork"];DEF["p-lucia"]=["images/lucia.webp","50% 25%","Lucia Caminos artwork"];DEF["p-andy"]=["images/andy.webp","50% 30%","Andy"];DEF["p-arnold"]=["images/arnold.jpg","48% 30%","Arnold in aviators"];DEF["p-joey"]=["images/joey.webp","52% 30%","Joey outside the garage"];DEF["p-lori"]=["images/lori.webp","62% 25%","Lori with a drink in hand"];
 /* ---------- placeholders ---------- */
 const stub=(key,name,line,badge,tall,extra)=>{const shot=`<div class="shot${tall?" tall":""}" data-img="${key}"></div>`,has=!!DEF[key];
  return `<article class="entry sm${has?" pic":""}"><div class="stub"><h3>${esc(name)}</h3><span class="badge">${badge}</span></div>${line?`<p style="margin:4px 0">${line}</p>`:""}${extra||""}${has?shot:""}<details class="more"><summary>${has?"Add notes":"Add a photo and notes"}</summary>${has?"":shot}<div class="notes" data-note="${key}"></div></details></article>`};
@@ -845,7 +872,7 @@ const person=([k,n,kick,tag,facts,text,cap],i)=>`<article class="entry" id="e-${
 <div class="split"><div><div class="shot tall" data-img="p-${k}"></div>${cap?`<p class="cap">${esc(cap)}</p>`:""}</div>
 <div class="facts${i%2?" cy":""}"><h4>Fact file</h4><dl>${facts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div></div>
 <p>${text}</p><div class="notes" data-note="p-${k}"></div></article>`;
-$("peopleMain").innerHTML=PEOPLE.leads.map(person).join("");
+
 ["keys","gellhorn","vicecity","grassrivers"].forEach(r=>$("rp-"+r).innerHTML=PEOPLE[r].map(person).join(""));
 
 
@@ -1107,7 +1134,7 @@ const QZ=q=>"https://www.qobuz.com/gb-en/search?q="+encodeURIComponent(q);
 function renderQz(k){const el=$("qz-"+k);if(!el)return;const picks=(S.t5[k]||[]).filter(Boolean);
  el.innerHTML=picks.length?`Find on Qobuz: `+picks.map(v=>`<a href="${QZ(v.replace(/\s+[–-]\s+/," "))}" target="_blank" rel="noopener">${esc(v.split(/\s+[–-]\s+/).pop())} ↗</a>`).join(""):""}
 
-function stats(){renderStory();const done=Object.values(S.m).reduce((s,a)=>s+a.filter(Boolean).length,0);
+function stats(){const done=Object.values(S.m).reduce((s,a)=>s+a.filter(Boolean).length,0);
  $("sStory").textContent=`${done}/${TOTAL}`;const gl=goals(),met=gl.filter(x=>x.have>=x.need).length;
  $("sGoals").textContent=`${met}/${gl.length}`;renderLeft();
  $("code").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
@@ -1173,8 +1200,34 @@ $("vForm").addEventListener("submit",e=>{e.preventDefault();const n=$("vName").v
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rmv]");if(!b)return;const id=b.dataset.rmv,x=S.v.find(v=>v.id===id);
  if(b.dataset.armed){S.v=S.v.filter(v=>v.id!==id);delete S.notes["u-"+id];saveImg("u-"+id,null);renderVenues();renderNotes();renderShots();save()}
  else{b.dataset.armed=1;b.textContent="Tap again to remove";setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent="Remove"}},3500)}});
-function renderAll(){setTimeout(()=>{townCounts();applyTown()});renderSF();STATIONS.forEach(x=>renderQz(x.k));document.querySelectorAll("[data-flag]").forEach(el=>el.checked=!!S.f[el.dataset.flag]);clCounts();renderChapters();renderCounters();renderVenues();renderNotes();
+function renderAll(){if(window.renderEndings)renderEndings();setTimeout(()=>{townCounts();applyTown()});renderSF();STATIONS.forEach(x=>renderQz(x.k));document.querySelectorAll("[data-flag]").forEach(el=>el.checked=!!S.f[el.dataset.flag]);clCounts();renderChapters();renderCounters();renderVenues();renderNotes();
  document.querySelectorAll("[data-t5]").forEach(el=>{const v=(S.t5[el.dataset.t5]||[])[+el.dataset.i]||"";if(v&&![...el.options].some(o=>o.value===v))el.add(new Option(v,v),1);el.value=v});renderShots();stats()}
+
+
+const EG4=["Professional","Hardened","Violent","Psycho","Irredeemable"];
+window.renderEndGrids=()=>{const L=S.e||[],worst=x=>{const a=[x.j,x.l].filter(Boolean).map(v=>EPROF.indexOf(v));return a.length?EPROF[Math.max(...a)]:""};
+ const grid=(sv,title)=>{let n=0;const rows=EG4.map(pf=>`<tr><th scope="row">${pf}</th>${[1,2,3,4].map(r=>{const k=`eg${sv}-${pf.toLowerCase()}-${r}`,runs=L.filter(x=>worst(x)===pf&&+x.rel===r&&((x.sav>=2e6)===(sv===1))).length,on=!!S.f[k]||runs>0;if(on)n++;
+   return `<td><button type="button" class="egc${on?" on":""}" data-eg="${k}" aria-pressed="${on}" aria-label="${title}, ${pf}, relationship ${r}">${on?"✓":""}${runs?`<small>${runs} run${runs>1?"s":""}</small>`:""}</button></td>`}).join("")}</tr>`).join("");
+  return `<div class="egw"><h4>${title} <small>${n} of ${EG4.length*4} tried</small></h4><table class="eg"><thead><tr><th></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4<br><small>Hot Together</small></th></tr></thead><tbody>${rows}</tbody></table></div>`};
+ $("endGrids").innerHTML=grid(1,"$2m savings reached")+grid(0,"Under $2m savings")};
+$("endGrids").addEventListener("click",e=>{const b=e.target.closest("[data-eg]");if(!b)return;const k=b.dataset.eg;if(S.f[k])delete S.f[k];else S.f[k]=1;renderEndGrids();save()});
+/* ---------- endings log ---------- */
+(function(){const opt=(a,lab)=>a.map((v,i)=>`<option value="${v}">${esc(lab?lab[i]:(v||"Not sure"))}</option>`).join("");
+ $("eJ").innerHTML=opt(["",...EPROF]);$("eL").innerHTML=opt(["",...EPROF]);$("eRel").innerHTML=opt(["","1","2","3","4"],["Not sure",...RELN.slice(1)]);
+ let editing=null;const F=["eT","eJ","eL","eRel","eSav","eCh","eEnd","eNt"],reset=()=>{F.forEach(id=>$(id).value="");editing=null;$("eFormTitle").textContent="Log an ending";$("eSave").textContent="Save this run";$("eCancel").hidden=true};
+ const money=n=>n?"$"+Number(n).toLocaleString("en-GB"):"—";
+ window.renderEndings=()=>{const L=S.e||[];renderEndGrids();$("endList").innerHTML=L.length?L.map((x,i)=>`<article class="entry endc"><p class="kicker">RUN ${i+1}${x.at?` • ${esc(x.at)}`:""}</p><h3 style="margin-top:2px">${esc(x.t||`Ending ${i+1}`)}</h3>
+<div class="strip"><div><b>JASON</b>${esc(x.j||"—")}</div><div><b>LUCIA</b>${esc(x.l||"—")}</div><div><b>RELATIONSHIP</b>${esc(x.rel?RELN[+x.rel]:"—")}</div><div><b>SAVINGS</b>${money(x.sav)}${x.sav&&x.sav<2e6?` <small>(${money(2e6-x.sav)} short of $2m)</small>`:""}</div></div>
+${x.ch?`<p><b>Choices:</b> ${esc(x.ch)}</p>`:""}${x.end?`<details class="more"><summary>Show the ending (spoiler)</summary><p class="endname">${esc(x.end)}</p></details>`:""}${x.nt?`<p class="note">${esc(x.nt)}</p>`:""}
+<div class="btns"><button class="btn ghost" type="button" data-eedit="${x.id}">Edit</button> <button class="rmv" type="button" data-edel="${x.id}">Remove</button></div></article>`).join(""):`<p class="note">No runs logged yet.</p>`};
+ $("eForm").addEventListener("submit",e=>{e.preventDefault();S.e=S.e||[];
+  const x={id:editing||Math.random().toString(36).slice(2,10).replace(/[^a-z0-9]/g,"x").padEnd(6,"x"),t:$("eT").value.trim().slice(0,60),j:$("eJ").value,l:$("eL").value,rel:$("eRel").value,sav:Math.max(0,parseInt(String($("eSav").value).replace(/[^0-9]/g,""),10)||0),ch:$("eCh").value.trim().slice(0,300),end:$("eEnd").value.trim().slice(0,80),nt:$("eNt").value.trim().slice(0,400),at:new Date().toISOString().slice(0,10)};
+  const i=S.e.findIndex(y=>y.id===x.id);if(i>=0){x.at=S.e[i].at;S.e[i]=x}else S.e.push(x);reset();renderEndings();save()});
+ $("eCancel").addEventListener("click",reset);
+ $("endList").addEventListener("click",e=>{const ed=e.target.closest("[data-eedit]"),dl=e.target.closest("[data-edel]");
+  if(ed){const x=S.e.find(y=>y.id===ed.dataset.eedit);if(!x)return;editing=x.id;$("eT").value=x.t;$("eJ").value=x.j;$("eL").value=x.l;$("eRel").value=x.rel;$("eSav").value=x.sav||"";$("eCh").value=x.ch;$("eEnd").value=x.end;$("eNt").value=x.nt;$("eFormTitle").textContent="Edit run";$("eSave").textContent="Save changes";$("eCancel").hidden=false;$("addEnding").scrollIntoView({block:"start"})}
+  if(dl){S.e=S.e.filter(y=>y.id!==dl.dataset.edel);renderEndings();save()}});
+ renderEndings()})();
 renderAll();renderShots();{const sub=show();if(sub)setTimeout(()=>sub.scrollIntoView({block:"start"}),50)}
 
 (async()=>{try{if(!window.claude||!claude.use)return;
